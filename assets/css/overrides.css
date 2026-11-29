@@ -273,3 +273,45 @@ img{filter:none!important;}
 /* Principal portrait: render at full clarity without blur or placeholder effects. */
 #leadership .principal-photo img{filter:none!important;opacity:1!important;transform:none!important}
 #leadership .principal-photo::after{content:none!important;display:none!important}
+
+
+/* === GLOBAL CLARITY FIX === */
+/* Remove glass/backdrop blur effects across the entire site. */
+*,
+*::before,
+*::after{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+
+/* Never apply blur, dimming, or filter effects to content images. */
+img,
+picture img,
+.hero-photo img,
+.person-photo img,
+.college-img img,
+.gallery-card img,
+.before-after img,
+.vol-photo img,
+.logo img{
+  filter:none!important;
+  -webkit-filter:none!important;
+  opacity:1!important;
+  image-rendering:auto;
+}
+
+/* Remove any leftover image placeholder pseudo-overlays. */
+.hero-photo::before,
+.hero-photo::after,
+.person-photo::before,
+.person-photo::after,
+.college-img::before,
+.college-img::after,
+.gallery-card::before,
+.gallery-card::after,
+.before-after::before,
+.before-after::after{
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
