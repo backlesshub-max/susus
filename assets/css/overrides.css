@@ -88,42 +88,12 @@ body{
 .clay-label b{color:var(--clay-accent)}
 .hidden-frame{position:absolute;width:0;height:0;border:0;visibility:hidden}
 
-/* === IMAGE PLACEHOLDER / COMING SOON MODE === */
-.hero-photo,
-.person-photo,
-.college-img,
-.gallery-card,
-.before-after{
-  position:relative;
-}
-.hero-photo img,
-.person-photo img,
-.college-img img,
-.gallery-card img,
-.before-after img{
-  filter:blur(14px);
-  transform:scale(1.07);
-  opacity:.72;
-}
-.hero-photo::after,
-.person-photo::after,
-.college-img::after,
-.gallery-card::after,
-.before-after::after{
-  content:"COMING SOON";
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  z-index:5;
-  pointer-events:none;
-  color:#fff;
-  font:900 clamp(15px,2vw,24px) Manrope,sans-serif;
-  letter-spacing:.14em;
-  text-shadow:0 3px 18px rgba(0,0,0,.65);
-  background:rgba(6,59,39,.16);
-}
-.gallery-card::after{inset:0 0 58px 0;border-radius:28px 28px 0 0;}
+/* === IMAGE PLACEHOLDER MODE REMOVED === */
+/* All website images are displayed without blur or dimming. */
+img{filter:none!important;}
+.hero-photo::after,.person-photo::after,.college-img::after,.gallery-card::after,.before-after::after{content:none!important;display:none!important;}
+.hero-photo img,.person-photo img,.college-img img,.gallery-card img,.before-after img{filter:none!important;opacity:1!important;transform:none!important;}
+
 /* Keep the two existing portal logo marks sharp and untouched. */
 .logo,.logo *{filter:none!important;transform:none!important;opacity:1!important;}
 
@@ -298,18 +268,8 @@ body{
 
 
 
-/* Raha College section only: show the supplied entrance photo without placeholder blur/overlay. */
-#college .college-img img{
-  filter:none!important;
-  transform:none!important;
-  opacity:1!important;
-}
-#college .college-img::after{
-  content:none!important;
-  display:none!important;
-}
 
 
-/* Principal portrait only: show the supplied image without blur or placeholder overlay. */
-#leadership .principal-photo img{filter:none!important;transform:none!important;opacity:1!important}
+/* Principal portrait: render at full clarity without blur or placeholder effects. */
+#leadership .principal-photo img{filter:none!important;opacity:1!important;transform:none!important}
 #leadership .principal-photo::after{content:none!important;display:none!important}
