@@ -308,3 +308,8 @@ body{
   content:none!important;
   display:none!important;
 }
+
+
+/* Principal portrait only: show the supplied image without blur or placeholder overlay. */
+#leadership .principal-photo img{filter:none!important;transform:none!important;opacity:1!important}
+#leadership .principal-photo::after{content:none!important;display:none!important}
