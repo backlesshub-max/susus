@@ -296,3 +296,15 @@ body{
 .officer-history .history-item:hover{background:#ffc879!important;box-shadow:0 12px 30px rgba(190,98,0,.27)!important}
 .officer-history .eyebrow,.officer-history .history-item b{color:#a64f00!important}
 
+
+
+/* Raha College section only: show the supplied entrance photo without placeholder blur/overlay. */
+#college .college-img img{
+  filter:none!important;
+  transform:none!important;
+  opacity:1!important;
+}
+#college .college-img::after{
+  content:none!important;
+  display:none!important;
+}
