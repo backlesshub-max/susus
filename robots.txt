@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
 
-# Allow search engines to discover the main NSS portal and its public information pages.
-Allow: /pages/
+# These are HTML content fragments loaded by the main portal, not standalone pages.
+Disallow: /pages/
 
-# Sitemap for the Raha College NSS website
 Sitemap: https://rahacollegenss.in/sitemap.xml
