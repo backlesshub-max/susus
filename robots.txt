@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 
-# Public site sitemap
+# Allow search engines to discover the main NSS portal and its public information pages.
+Allow: /pages/
+
+# Sitemap for the Raha College NSS website
 Sitemap: https://rahacollegenss.in/sitemap.xml
