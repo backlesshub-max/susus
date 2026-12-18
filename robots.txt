@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Public site sitemap
 Sitemap: https://rahacollegenss.in/sitemap.xml
