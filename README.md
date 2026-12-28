@@ -1,25 +1,37 @@
 # NSS Raha College
 
-A student-maintained information portal for National Service Scheme (NSS) activities, volunteers, notices, registration information and community-service updates associated with Raha College, Nagaon, Assam.
+The NSS Raha College portal shares information about National Service Scheme activities, volunteers, notices, registration information, photographs and community-service updates associated with Raha College, Nagaon, Assam.
 
 **Live website:** https://rahacollegenss.in/
 
-> This repository contains the NSS portal. It is not the main website of Raha College. Information may be updated by the student maintainers and should be verified with the college or NSS Programme Officer when an official confirmation is required.
+> This is the NSS information portal associated with Raha College. It is separate from the main Raha College website.
 
-## About the project
+## Programme coordination and website updates
 
-The portal brings NSS-related information together in one place, including:
+The portal operates under the guidance of the NSS Programme Officer:
+
+- **NSS Programme Officer:** Parag Das
+- **Student coordination and content support:** Rakesh Dewri
+
+The NSS Programme Officer provides programme-level guidance and oversight. Rakesh Dewri supports the portal by adding and organising activity photographs, sharing relevant programme information and updating website content as required.
+
+Information and media published on the portal should relate to NSS activities and be checked with the Programme Officer when formal confirmation is needed. Personal information and photographs should be shared only with appropriate permission.
+
+## About the portal
+
+The website brings NSS-related information together in one place, including:
 
 - NSS information and activities
 - Volunteer and student-leadership information
 - Notices and announcements
 - Registration enquiries
 - Certificate and identity-card related portal features
-- Gallery and community-service updates
+- Activity photographs and gallery updates
+- Community-service programmes and reports
 
 ## Repository contents
 
-The main website entry point is `index.html`. Supporting files such as `robots.txt` and `sitemap.xml` help search engines understand the public website.
+The main website entry point is `index.html`. Supporting files such as `robots.txt` and `sitemap.xml` help search engines understand the public website. Repository documentation and issue templates are provided to support clear reporting and responsible improvements.
 
 ## Contributing
 
@@ -33,9 +45,9 @@ All contributors and participants are expected to follow the [Code of Conduct](C
 
 Please do not publish passwords, API keys, access tokens, personal records or other confidential information in issues or pull requests. Read [SECURITY.md](SECURITY.md) for reporting guidance.
 
-## License
+## License and reuse
 
-A license has not yet been selected for this repository. Until a license is added, no permission is granted to reuse, modify or distribute the code beyond rights provided by applicable law.
+This repository is marked **UNLICENSED**. No permission is granted to reuse, modify or distribute its contents except where permitted by applicable law or separately authorised in writing. See [LICENSE](LICENSE).
 
 ## Links
 
