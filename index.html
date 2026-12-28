@@ -2049,6 +2049,121 @@ html[data-nss-theme] #homeView > section#journey3d {
 }
 </style>
 
+
+<style id="camp-gallery-3d-fix">
+/* NSS gallery: responsive 3D photo-card carousel */
+#camp-gallery .camp-carousel{
+  display:grid!important;
+  grid-template-columns:clamp(38px,5vw,58px) minmax(0,1fr) clamp(38px,5vw,58px)!important;
+  align-items:center!important;
+  gap:clamp(8px,2vw,22px)!important;
+  padding:clamp(12px,2.5vw,26px)!important;
+  overflow:hidden!important;
+  perspective:1400px!important;
+}
+#camp-gallery .camp-viewport{
+  min-width:0!important;
+  width:100%!important;
+  overflow:hidden!important;
+  position:relative!important;
+  isolation:isolate!important;
+  border-radius:26px!important;
+  background:radial-gradient(ellipse at 50% 25%,#5a2438 0%,#2D0A14 70%)!important;
+  padding:clamp(8px,1.4vw,16px)!important;
+  touch-action:pan-y!important;
+}
+#camp-gallery .camp-track{
+  display:flex!important;
+  width:100%!important;
+  align-items:stretch!important;
+  will-change:transform!important;
+  transition:transform .62s cubic-bezier(.2,.75,.2,1)!important;
+}
+#camp-gallery .camp-slide{
+  box-sizing:border-box!important;
+  flex:0 0 100%!important;
+  width:100%!important;
+  min-width:100%!important;
+  padding:clamp(3px,1vw,10px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:12px!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  border-radius:24px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035))!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.28),inset 1px 1px 0 rgba(255,255,255,.18)!important;
+  transform:scale(.965) rotateY(0deg)!important;
+  transition:transform .62s cubic-bezier(.2,.75,.2,1),filter .62s ease!important;
+  backface-visibility:hidden!important;
+}
+#camp-gallery .camp-slide.is-active{transform:scale(1) rotateY(0deg)!important;filter:none!important}
+#camp-gallery .camp-image-wrap{
+  width:100%!important;
+  min-height:clamp(260px,55vw,680px)!important;
+  max-height:72vh!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  border-radius:18px!important;
+  background:#16060c!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.36)!important;
+}
+#camp-gallery .camp-slide img{
+  display:block!important;
+  width:100%!important;
+  height:clamp(260px,55vw,680px)!important;
+  max-height:72vh!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:18px!important;
+  background:#16060c!important;
+}
+#camp-gallery .camp-image-caption{
+  display:block!important;
+  padding:2px 8px 8px!important;
+  color:#fff!important;
+  text-align:center!important;
+  font-size:clamp(12px,1.5vw,15px)!important;
+  line-height:1.45!important;
+  font-weight:600!important;
+}
+#camp-gallery .camp-arrow{
+  position:relative!important;
+  z-index:3!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 auto!important;
+  width:clamp(38px,5vw,58px)!important;
+  height:clamp(38px,5vw,58px)!important;
+  border-radius:50%!important;
+  font-size:clamp(24px,3vw,34px)!important;
+  line-height:1!important;
+  cursor:pointer!important;
+  transition:transform .2s ease,filter .2s ease!important;
+}
+#camp-gallery .camp-arrow:hover{transform:scale(1.08)!important;filter:brightness(1.12)!important}
+#camp-gallery .camp-arrow:active{transform:scale(.94)!important}
+#camp-gallery .camp-count{
+  grid-column:1/-1!important;
+  text-align:center!important;
+  margin-top:4px!important;
+  font-size:14px!important;
+  letter-spacing:.08em!important;
+}
+#camp-gallery .camp-carousel.reveal{opacity:1!important;visibility:visible!important;transform:none!important}
+@media(max-width:620px){
+  #camp-gallery .camp-carousel{grid-template-columns:34px minmax(0,1fr) 34px!important;gap:5px!important;padding:9px!important}
+  #camp-gallery .camp-arrow{width:32px!important;height:32px!important;font-size:21px!important}
+  #camp-gallery .camp-viewport{padding:5px!important;border-radius:18px!important}
+  #camp-gallery .camp-slide{padding:5px!important;border-radius:17px!important}
+  #camp-gallery .camp-image-wrap,#camp-gallery .camp-slide img{height:clamp(240px,58vh,520px)!important;min-height:240px!important;max-height:58vh!important}
+  #camp-gallery .camp-image-caption{font-size:12px!important;padding:2px 4px 6px!important}
+}
+@media(prefers-reduced-motion:reduce){#camp-gallery .camp-track,#camp-gallery .camp-slide,#camp-gallery .camp-arrow{transition:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -5090,6 +5205,67 @@ body.nss-gate-open{overflow:hidden}
   #termsOverlay, #nameOverlay, #nameOverlay .clay-modal { transition:none!important; animation:none!important; }
 }
 </style>
+
+
+<script id="camp-gallery-3d-controller">
+(function campGallery3DInit(){
+  function init(){
+    const root=document.getElementById('camp-gallery');
+    if(!root || root.dataset.galleryReady==='true') return;
+    const viewport=root.querySelector('#campViewport');
+    const track=root.querySelector('#campTrack');
+    const prev=root.querySelector('#campPrev');
+    const next=root.querySelector('#campNext');
+    const count=root.querySelector('#campCount');
+    if(!viewport || !track || !prev || !next || !count) return;
+    const slides=Array.from(track.querySelectorAll('.camp-slide'));
+    if(!slides.length) return;
+    root.dataset.galleryReady='true';
+    let index=0,startX=0,startY=0,dragging=false;
+    slides.forEach((slide,i)=>{
+      const img=slide.querySelector('img');
+      if(img){
+        img.draggable=false;
+        img.addEventListener('error',()=>{img.alt=(img.alt||'NSS gallery photograph')+' (Image could not be loaded)';});
+      }
+      slide.setAttribute('aria-label','Photograph '+(i+1)+' of '+slides.length);
+    });
+    function render(){
+      track.style.transform='translate3d('+(-index*100)+'%,0,0)';
+      slides.forEach((slide,i)=>{
+        const active=i===index;
+        slide.classList.toggle('is-active',active);
+        slide.setAttribute('aria-hidden',active?'false':'true');
+        slide.querySelectorAll('img').forEach(img=>{
+          if(active) img.loading='eager';
+        });
+      });
+      count.textContent=(index+1)+' / '+slides.length;
+      prev.disabled=slides.length<2;
+      next.disabled=slides.length<2;
+    }
+    function go(step){index=(index+step+slides.length)%slides.length;render();}
+    prev.addEventListener('click',()=>go(-1));
+    next.addEventListener('click',()=>go(1));
+    viewport.addEventListener('touchstart',e=>{
+      const t=e.touches[0];startX=t.clientX;startY=t.clientY;dragging=true;
+    },{passive:true});
+    viewport.addEventListener('touchend',e=>{
+      if(!dragging)return;dragging=false;
+      const t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.15) go(dx<0?1:-1);
+    },{passive:true});
+    viewport.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}
+      if(e.key==='ArrowRight'){e.preventDefault();go(1);}
+    });
+    viewport.tabIndex=0;
+    render();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
 
 </body>
 </html>
