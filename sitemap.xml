@@ -1,9 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rahacollegenss.in/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-campus-cleanliness-drive-01.webp</image:loc>
+      <image:caption>Raha College NSS campus cleanliness drive</image:caption>
+      <image:title>Raha College NSS campus cleanliness drive | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-community-outreach-group-02.webp</image:loc>
+      <image:caption>Raha College NSS community outreach</image:caption>
+      <image:title>Raha College NSS community outreach | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-community-outreach-group-03.webp</image:loc>
+      <image:caption>Raha College NSS community outreach group</image:caption>
+      <image:title>Raha College NSS community outreach group | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-school-outreach-balipara-04.webp</image:loc>
+      <image:caption>Raha College NSS school outreach at Balipara</image:caption>
+      <image:title>Raha College NSS school outreach at Balipara | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-special-camp-volunteers-05.webp</image:loc>
+      <image:caption>Raha College NSS special camp volunteers</image:caption>
+      <image:title>Raha College NSS special camp volunteers | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteer-camp-session-06.webp</image:loc>
+      <image:caption>Raha College NSS volunteer camp session</image:caption>
+      <image:title>Raha College NSS volunteer camp session | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteer-camp-activities-07.webp</image:loc>
+      <image:caption>Raha College NSS camp activities</image:caption>
+      <image:title>Raha College NSS camp activities | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteers-cleanliness-drive-08.webp</image:loc>
+      <image:caption>Raha College NSS volunteers cleanliness drive</image:caption>
+      <image:title>Raha College NSS volunteers cleanliness drive | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
   </url>
 </urlset>
