@@ -5089,19 +5089,6 @@ body.nss-flash-open{overflow:hidden}
 body.nss-gate-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#nssGateNotice:before,#nssGateNotice .ng-card{animation:none}}
 </style>
-<div id="nssGateNotice" aria-hidden="true">
-  <div class="ng-card" role="alertdialog" aria-modal="true" aria-labelledby="ngTitle" aria-describedby="ngBody">
-    <div class="ng-head">
-      <div class="ng-ico" aria-hidden="true">!</div>
-      <div><p class="ng-eyebrow">Warning</p><h3 class="ng-title" id="ngTitle">Important Notice</h3></div>
-    </div>
-    <div class="ng-body" id="ngBody" tabindex="0">
-      <p>As we know, the <strong>Raha College Gate is mistaken</strong>, and we are trying our level best to update it as soon as possible.</p>
-      <p>Kindly cooperate with us.</p>
-    </div>
-    <div class="ng-actions"><button type="button" class="ng-ok" id="ngOk">OK</button></div>
-  </div>
-</div>
 <div id="nssTeacherCard" aria-hidden="true">
   <div class="nt-card" role="dialog" aria-modal="true" aria-labelledby="ntTitle">
     <div class="nt-top"></div>
@@ -5207,32 +5194,7 @@ body.nss-gate-open{overflow:hidden}
     },true);
   }
 
-  /* Keep the existing post-entry notice behaviour without automatic teacher classification. */
-  var gate=g('nssGateNotice'),shown=false,prevFocus=null;
-  function hidden(el){return !el||el.classList.contains('hidden');}
-  function entered(){
-    if(!hidden(g('termsOverlay'))||!hidden(g('nameOverlay'))||!hidden(g('firstLoader'))||!hidden(g('returnOverlay')))return false;
-    try{return !!localStorage.getItem('nssVisitorNameV2');}catch(e){return false;}
-  }
-  function openGate(){
-    if(shown||!gate||!entered())return;
-    shown=true;prevFocus=document.activeElement;
-    gate.classList.add('is-open');gate.setAttribute('aria-hidden','false');
-    document.body.classList.add('nss-gate-open');
-    var ok=g('ngOk');if(ok)try{ok.focus({preventScroll:true});}catch(e){}
-  }
-  function closeGate(){
-    gate.classList.remove('is-open');gate.setAttribute('aria-hidden','true');
-    document.body.classList.remove('nss-gate-open');
-    if(prevFocus&&prevFocus.focus)try{prevFocus.focus({preventScroll:true});}catch(e){}
-  }
-  if(gate){
-    g('ngOk').addEventListener('click',closeGate);
-    var mo=new MutationObserver(openGate);
-    ['termsOverlay','nameOverlay','firstLoader','returnOverlay'].forEach(function(id){var el=g(id);if(el)mo.observe(el,{attributes:true,attributeFilter:['class']});});
-    window.addEventListener('load',function(){setTimeout(openGate,250);});
-    if(document.readyState==='complete')setTimeout(openGate,250);
-  }
+
 })();
 </script>
 
