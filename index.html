@@ -2166,6 +2166,66 @@ html[data-nss-theme] #homeView > section#journey3d {
   #camp-gallery .camp-image-caption{font-size:12px!important;padding:2px 4px 6px!important}
 }
 @media(prefers-reduced-motion:reduce){#camp-gallery .camp-track,#camp-gallery .camp-slide,#camp-gallery .camp-arrow{transition:none!important}}
+@media(max-width:620px){
+  /* Mobile-first layout for the 27-photo NSS gallery */
+  #camp-gallery{width:100%!important;max-width:100%!important;overflow-x:clip!important;box-sizing:border-box!important}
+  #camp-gallery .container{width:100%!important;max-width:100%!important;padding-left:10px!important;padding-right:10px!important;box-sizing:border-box!important}
+  #camp-gallery .camp-gallery-tools{width:100%!important;max-width:100%!important;margin:14px auto 16px!important;gap:10px!important}
+  #camp-gallery .camp-view-switch{width:100%!important;gap:7px!important}
+  #camp-gallery .camp-view-btn{flex:1 1 0!important;min-width:0!important;padding:10px 8px!important;font-size:12px!important;white-space:nowrap!important}
+  #camp-gallery .camp-carousel{
+    position:relative!important;display:block!important;width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;padding:8px!important;margin:0!important;overflow:hidden!important;
+    border-radius:20px!important;perspective:none!important;
+  }
+  #camp-gallery .camp-viewport{
+    display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;padding:6px!important;margin:0!important;border-radius:16px!important;
+  }
+  #camp-gallery .camp-track{width:100%!important;align-items:stretch!important}
+  #camp-gallery .camp-slide{
+    flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;padding:5px!important;border-radius:15px!important;gap:8px!important;
+    transform:none!important;
+  }
+  #camp-gallery .camp-slide.is-active{transform:none!important}
+  #camp-gallery .camp-image-wrap{
+    width:100%!important;height:clamp(230px,54svh,480px)!important;
+    min-height:0!important;max-height:54svh!important;padding:0!important;margin:0!important;
+    box-sizing:border-box!important;border-radius:12px!important;
+  }
+  #camp-gallery .camp-slide img{
+    display:block!important;width:100%!important;height:clamp(230px,54svh,480px)!important;
+    min-height:0!important;max-height:54svh!important;object-fit:contain!important;
+    object-position:center!important;border-radius:12px!important;
+  }
+  #camp-gallery .camp-arrow{
+    position:absolute!important;top:calc(50% - 18px)!important;z-index:5!important;
+    width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;
+    padding:0!important;margin:0!important;border-radius:50%!important;font-size:24px!important;
+    box-shadow:0 5px 16px rgba(0,0,0,.32)!important;transform:translateY(-50%)!important;
+  }
+  #camp-gallery #campPrev{left:13px!important;right:auto!important}
+  #camp-gallery #campNext{right:13px!important;left:auto!important}
+  #camp-gallery .camp-count{margin:10px 0 2px!important;font-size:13px!important}
+  #camp-gallery.is-grid .camp-photo-picker{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+    gap:8px!important;padding:8px 0 12px!important;overflow:visible!important;
+  }
+  #camp-gallery.is-grid .camp-photo-choice{
+    width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:4/3!important;
+    flex:none!important;border-radius:9px!important;
+  }
+}
+@media(max-width:380px){
+  #camp-gallery .camp-carousel{padding:5px!important}
+  #camp-gallery .camp-viewport{padding:4px!important}
+  #camp-gallery .camp-image-wrap,#camp-gallery .camp-slide img{height:50svh!important;max-height:50svh!important}
+  #camp-gallery .camp-arrow{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important}
+  #camp-gallery #campPrev{left:9px!important}
+  #camp-gallery #campNext{right:9px!important}
+}
 </style>
 
 
