@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# These are HTML content fragments loaded by the main portal, not standalone pages.
-Disallow: /pages/
+# The /pages/ directory contains content fragments loaded by the main portal.
+# Keep these resources crawlable so search engines can render the page correctly.
 
 Sitemap: https://rahacollegenss.in/sitemap.xml
