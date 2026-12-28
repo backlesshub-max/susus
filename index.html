@@ -1784,6 +1784,36 @@ html[data-nss-theme="orange"] {
   --v2-soft:#F9E6C5; --v2-paper:#FFFBF3; --v2-ink:#4C2C16;
   --v2-muted:#79583B; --v2-border:rgba(96,56,23,.2); --v2-shadow:rgba(75,43,18,.16);
 }
+html[data-nss-theme="black-gold"] {
+  --v2-deep:#2B2B2B; --v2-mid:#45413A; --v2-accent:#C9A227;
+  --v2-soft:#E8E3D5; --v2-paper:#FFFFF0; --v2-ink:#2B2B2B;
+  --v2-muted:#625B4D; --v2-border:rgba(43,43,43,.2); --v2-shadow:rgba(30,25,15,.18);
+}
+html[data-nss-theme="teal"] {
+  --v2-deep:#008080; --v2-mid:#006B70; --v2-accent:#7FDBDA;
+  --v2-soft:#E1F1EF; --v2-paper:#FAF9F6; --v2-ink:#16494A;
+  --v2-muted:#426D6C; --v2-border:rgba(0,128,128,.2); --v2-shadow:rgba(0,70,70,.16);
+}
+html[data-nss-theme="chocolate"] {
+  --v2-deep:#5C3A21; --v2-mid:#80552F; --v2-accent:#C68E17;
+  --v2-soft:#F2E5C8; --v2-paper:#FFF3D6; --v2-ink:#4A2E1B;
+  --v2-muted:#775B3E; --v2-border:rgba(92,58,33,.2); --v2-shadow:rgba(65,40,20,.16);
+}
+html[data-nss-theme="sunshine"] {
+  --v2-deep:#4A5560; --v2-mid:#68727A; --v2-accent:#E1AD01;
+  --v2-soft:#FFF9C9; --v2-paper:#FFF44F; --v2-ink:#303943;
+  --v2-muted:#58616A; --v2-border:rgba(74,85,96,.2); --v2-shadow:rgba(45,50,55,.16);
+}
+html[data-nss-theme="earthy"] {
+  --v2-deep:#8B451B; --v2-mid:#B5651D; --v2-accent:#C2B280;
+  --v2-soft:#E9DFC5; --v2-paper:#F5F5DC; --v2-ink:#59391F;
+  --v2-muted:#78664B; --v2-border:rgba(91,57,31,.2); --v2-shadow:rgba(70,45,25,.16);
+}
+html[data-nss-theme="stone"] {
+  --v2-deep:#655B53; --v2-mid:#8B7E74; --v2-accent:#BEB6AA;
+  --v2-soft:#E8E5E0; --v2-paper:#FFFFFF; --v2-ink:#403A35;
+  --v2-muted:#6C655E; --v2-border:rgba(90,80,70,.2); --v2-shadow:rgba(55,48,42,.15);
+}
 html[data-nss-theme] #homeView > section:not(#home):not(#journey3d) {
   color:var(--v2-ink)!important;
   background:
@@ -2694,6 +2724,12 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
     <button type="button" data-theme-choice="silver" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#343C45,#C2CCD4)"></span>Silver</button>
     <button type="button" data-theme-choice="purple" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#38265D,#C5B4F0)"></span>Purple</button>
     <button type="button" data-theme-choice="orange" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#603817,#F1BE59)"></span>Orange</button>
+    <button type="button" data-theme-choice="black-gold" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#2B2B2B,#C9A227,#FFFFF0)"></span>Black Gold</button>
+    <button type="button" data-theme-choice="teal" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#008080,#7FDBDA,#FAF9F6)"></span>Teal</button>
+    <button type="button" data-theme-choice="chocolate" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#5C3A21,#C68E17,#FFF3D6)"></span>Chocolate</button>
+    <button type="button" data-theme-choice="sunshine" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#E1AD01,#FFF44F,#4A5560)"></span>Sunshine</button>
+    <button type="button" data-theme-choice="earthy" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#B5651D,#C2B280,#F5F5DC)"></span>Earthy</button>
+    <button type="button" data-theme-choice="stone" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#8B7E74,#BEB6AA,#FFFFFF)"></span>Stone</button>
   </div>
 </div>
     </div>
@@ -4420,7 +4456,7 @@ cam.position.copy(AE.p);requestAnimationFrame(fr);
   const toggle=document.getElementById('nssThemeToggle');
   const options=document.getElementById('nssThemeOptions');
   if(!picker||!toggle||!options)return;
-  const valid=['green','blue','red','pink','silver','purple','orange'];
+  const valid=['green','blue','red','pink','silver','purple','orange','black-gold','teal','chocolate','sunshine','earthy','stone'];
   function applyTheme(name){
     if(!valid.includes(name))name='green';
     root.setAttribute('data-nss-theme',name);
