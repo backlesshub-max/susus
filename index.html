@@ -2052,6 +2052,10 @@ html[data-nss-theme] #homeView > section#journey3d {
 
 <style id="camp-gallery-3d-fix">
 /* NSS gallery: responsive 3D photo-card carousel */
+/* Keep the 3D viewer focused: thumbnails are available only in the All 27 Photos view. */
+#camp-gallery:not(.is-grid) .camp-photo-picker{display:none!important}
+#camp-gallery.is-grid .camp-photo-picker{display:grid!important}
+
 #camp-gallery .camp-carousel{
   display:grid!important;
   grid-template-columns:clamp(38px,5vw,58px) minmax(0,1fr) clamp(38px,5vw,58px)!important;
@@ -5294,9 +5298,6 @@ body.nss-gate-open{overflow:hidden}
       });
       count.textContent=(index+1)+' / '+slides.length;
       choices.forEach((choice,i)=>choice.setAttribute('aria-current',String(i===index)));
-      if(choices[index] && choices[index].scrollIntoView && !galleryRoot.classList.contains('is-grid')) {
-        choices[index].scrollIntoView({block:'nearest',inline:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-      }
       prev.disabled=slides.length<2;
       next.disabled=slides.length<2;
     }
