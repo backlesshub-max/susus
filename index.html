@@ -2256,6 +2256,63 @@ html[data-nss-theme] #homeView > section#journey3d {
   #camp-gallery #campPrev{left:9px!important}
   #camp-gallery #campNext{right:9px!important}
 }
+ 
+/* Cover-flow photo cards inspired by the supplied reference. The reference image itself is not used. */
+#camp-gallery:not(.is-grid) .camp-carousel{overflow:hidden!important}
+#camp-gallery:not(.is-grid) .camp-viewport{
+  overflow:hidden!important;display:flex!important;align-items:center!important;
+  min-height:clamp(420px,64vw,690px)!important;padding:26px 0!important;
+  background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.12),rgba(0,0,0,.16) 72%),#241018!important;
+}
+#camp-gallery:not(.is-grid) .camp-track{
+  display:flex!important;align-items:center!important;width:max-content!important;
+  gap:clamp(12px,2vw,26px)!important;padding:24px 0!important;
+  transition:transform .65s cubic-bezier(.2,.78,.22,1)!important;
+}
+#camp-gallery:not(.is-grid) .camp-slide{
+  flex:0 0 clamp(220px,29vw,350px)!important;width:clamp(220px,29vw,350px)!important;
+  min-width:clamp(220px,29vw,350px)!important;max-width:none!important;
+  padding:8px!important;gap:0!important;border-radius:24px!important;
+  background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.045))!important;
+  opacity:.66!important;filter:saturate(.82)!important;
+  transform:scale(.82) rotateY(0deg)!important;
+  transition:transform .65s cubic-bezier(.2,.78,.22,1),opacity .55s ease,filter .55s ease!important;
+}
+#camp-gallery:not(.is-grid) .camp-slide.is-active{
+  opacity:1!important;filter:none!important;transform:scale(1.06)!important;z-index:2!important;
+}
+#camp-gallery:not(.is-grid) .camp-slide.is-near{opacity:.78!important;filter:saturate(.92)!important;transform:scale(.88)!important}
+#camp-gallery:not(.is-grid) .camp-image-wrap{
+  width:100%!important;aspect-ratio:3/4!important;height:auto!important;
+  min-height:0!important;max-height:62vh!important;border-radius:17px!important;
+  background:#12080c!important;
+}
+#camp-gallery:not(.is-grid) .camp-slide img{
+  width:100%!important;height:100%!important;max-height:62vh!important;
+  aspect-ratio:3/4!important;object-fit:contain!important;border-radius:17px!important;
+}
+#camp-gallery:not(.is-grid) .camp-image-caption{display:none!important}
+#camp-gallery:not(.is-grid) .camp-arrow{z-index:5!important}
+@media(max-width:620px){
+  #camp-gallery:not(.is-grid) .camp-viewport{
+    min-height:clamp(350px,62svh,560px)!important;padding:22px 0!important;
+    border-radius:17px!important;
+  }
+  #camp-gallery:not(.is-grid) .camp-track{gap:10px!important;padding:20px 0!important}
+  #camp-gallery:not(.is-grid) .camp-slide{
+    flex:0 0 72vw!important;width:72vw!important;min-width:72vw!important;
+    padding:6px!important;border-radius:19px!important;
+  }
+  #camp-gallery:not(.is-grid) .camp-slide.is-active{transform:scale(1.02)!important}
+  #camp-gallery:not(.is-grid) .camp-slide.is-near{transform:scale(.84)!important}
+  #camp-gallery:not(.is-grid) .camp-image-wrap,
+  #camp-gallery:not(.is-grid) .camp-slide img{
+    aspect-ratio:3/4!important;height:auto!important;max-height:52svh!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #camp-gallery:not(.is-grid) .camp-track,#camp-gallery:not(.is-grid) .camp-slide{transition:none!important}
+}
 </style>
 
 
@@ -5348,6 +5405,14 @@ body.nss-gate-open{overflow:hidden}
     const threeDMode=document.getElementById('camp3dMode');
     const galleryRoot=root;
     const choices=[];
+    const originals=slides.slice();
+    // Add edge clones so the selected card can remain centred at the first and last photo.
+    if(slides.length>2){
+      const head=slides.slice(-2).map(node=>node.cloneNode(true));
+      const tail=slides.slice(0,2).map(node=>node.cloneNode(true));
+      head.forEach(node=>{node.setAttribute('aria-hidden','true');track.insertBefore(node,track.firstChild);});
+      tail.forEach(node=>{node.setAttribute('aria-hidden','true');track.appendChild(node);});
+    }
     if(picker){
       slides.forEach((slide,i)=>{
         const img=slide.querySelector('img');
@@ -5383,19 +5448,22 @@ body.nss-gate-open{overflow:hidden}
       slide.setAttribute('aria-label','Photograph '+(i+1)+' of '+slides.length);
     });
     function render(){
-      track.style.transform='translate3d('+(-index*100)+'%,0,0)';
+      const activeSlide=slides[index];
+      if(activeSlide){
+        const offset=viewport.clientWidth/2-(activeSlide.offsetLeft+activeSlide.offsetWidth/2);
+        track.style.transform='translate3d('+offset+'px,0,0)';
+      }
       slides.forEach((slide,i)=>{
         const active=i===index;
+        const near=Math.abs(i-index)===1 || (index===0&&i===slides.length-1) || (index===slides.length-1&&i===0);
         slide.classList.toggle('is-active',active);
+        slide.classList.toggle('is-near',near);
         slide.setAttribute('aria-hidden',active?'false':'true');
-        slide.querySelectorAll('img').forEach(img=>{
-          if(active) img.loading='eager';
-        });
+        slide.querySelectorAll('img').forEach(img=>{if(active||near)img.loading='eager';});
       });
       count.textContent=(index+1)+' / '+slides.length;
       choices.forEach((choice,i)=>choice.setAttribute('aria-current',String(i===index)));
-      prev.disabled=slides.length<2;
-      next.disabled=slides.length<2;
+      prev.disabled=slides.length<2;next.disabled=slides.length<2;
     }
     function go(step){index=(index+step+slides.length)%slides.length;render();}
     prev.addEventListener('click',()=>go(-1));
@@ -5413,6 +5481,7 @@ body.nss-gate-open{overflow:hidden}
       if(e.key==='ArrowRight'){e.preventDefault();go(1);}
     });
     viewport.tabIndex=0;
+    window.addEventListener('resize',render,{passive:true});
     render();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
