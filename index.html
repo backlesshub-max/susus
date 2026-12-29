@@ -3214,9 +3214,20 @@ route();
   setFromHash();
 })();
 
-const menu=document.getElementById('menu'), nav=document.getElementById('nav');
-menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o?'true':'false');});
-document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+const menu=document.getElementById('menu'), nav=document.getElementById('nav'), primaryNavigation=document.getElementById('primary-navigation');
+function setMobileNavigation(open){
+  if(!menu||!nav)return;
+  nav.classList.toggle('open',!!open);
+  menu.setAttribute('aria-expanded',open?'true':'false');
+  menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+if(menu&&nav){
+  menu.addEventListener('click',()=>setMobileNavigation(!nav.classList.contains('open')));
+  if(primaryNavigation)primaryNavigation.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMobileNavigation(false)));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){setMobileNavigation(false);menu.focus();}});
+  document.addEventListener('click',event=>{if(nav.classList.contains('open')&&!nav.contains(event.target))setMobileNavigation(false);});
+  window.addEventListener('resize',()=>{if(window.innerWidth>900)setMobileNavigation(false);},{passive:true});
+}
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
@@ -3420,7 +3431,7 @@ window.addEventListener('scroll',()=>{
     return ['+----------------------+----------------+','| Consent item         | Selection      |','+----------------------+----------------+',
       '| Terms & Conditions   | '+cv(c.terms_conditions).padEnd(14)+' |','| Email Consent        | '+cv(c.email_consent).padEnd(14)+' |',
       '| Privacy Policy       | '+cv(c.privacy_policy).padEnd(14)+' |','| Security pledge      | '+cv(c.security_pledge).padEnd(14)+' |',
-      '+----------------------+----------------+'].join('\\n');
+      '+----------------------+----------------+'].join('\n');
   }
   function appendConsentFields(fd){
     var c=readConsent();
@@ -3432,7 +3443,7 @@ window.addEventListener('scroll',()=>{
   }
   f.addEventListener('submit',async function(e){
     e.preventDefault();
-    var nn=window.nssNormName||function(v){return String(v||'').normalize('NFKC').replace(/\\s+/g,' ').trim();};
+    var nn=window.nssNormName||function(v){return String(v||'').normalize('NFKC').replace(/\s+/g,' ').trim();};
     var first=nn(f.elements.first_name.value),last=nn(f.elements.last_name.value);
     var problem=window.nssCheckNames?window.nssCheckNames(first,last):{field:'first',message:'Validation unavailable. Please reload the page.'};
     if(problem){
@@ -4427,6 +4438,17 @@ cam.position.copy(AE.p);requestAnimationFrame(fr);
       fd.append('name',name);
       fd.append('email',mail);
       fd.append('date_time',when);
+      var guestConsent=window.nssEntryConsentSelections||{};
+      function guestConsentValue(v){return v===true?'Accepted':'Not accepted';}
+      var guestConsentTable=['+----------------------+----------------+','| Consent item         | Selection      |','+----------------------+----------------+',
+        '| Terms & Conditions   | '+guestConsentValue(guestConsent.terms_conditions).padEnd(14)+' |','| Email Consent        | '+guestConsentValue(guestConsent.email_consent).padEnd(14)+' |',
+        '| Privacy Policy       | '+guestConsentValue(guestConsent.privacy_policy).padEnd(14)+' |','| Security pledge      | '+guestConsentValue(guestConsent.security_pledge).padEnd(14)+' |',
+        '+----------------------+----------------+'].join('\\n');
+      fd.append('consent_terms_conditions',guestConsentValue(guestConsent.terms_conditions));
+      fd.append('consent_email',guestConsentValue(guestConsent.email_consent));
+      fd.append('consent_privacy_policy',guestConsentValue(guestConsent.privacy_policy));
+      fd.append('consent_security_pledge',guestConsentValue(guestConsent.security_pledge));
+      fd.append('consent_summary_table',guestConsentTable);
       var ctl=('AbortController' in window)?new AbortController():null;
       var tm=setTimeout(function(){if(ctl)ctl.abort();},12000);
       try{
