@@ -2370,6 +2370,12 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
 @media(prefers-reduced-motion:reduce){#nss-cookie-consent .ncc-panel{animation:none}}
 </style>
 
+<style id="nss-mobile-accessibility-fixes">
+@media(max-width:900px){
+  #nav.open #primary-navigation{max-height:calc(100svh - 100px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #menu:focus-visible,#primary-navigation a:focus-visible{outline:3px solid #f0b429;outline-offset:3px}
+}
+</style>
 </head>
 <body>
 
@@ -2822,7 +2828,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
     </ul>
 
     <div class="consent-stack">
-      <label class="clay-check"><input type="checkbox" id="termsAgree"><span>I have read and agree to the <a href="#" target="_blank" rel="noopener" class="consent-link">Terms & Conditions</a>.</span></label>
+      <label class="clay-check"><input type="checkbox" id="termsAgree"><span>I have read and agree to the <a href="https://terms-tau-inky.vercel.app/" target="_blank" rel="noopener noreferrer" class="consent-link">Terms & Conditions</a>.</span></label>
       <label class="clay-check"><input type="checkbox" id="emailConsentAgree"><span>I have read and accept the <a class="consent-link" href="#open-email-consent" data-nss-embedded-host="email-consent.vercel.app">Email Consent</a> (optional).</span></label>
       <label class="clay-check"><input type="checkbox" id="privacyAgree"><span>I have read and accept the <a href="https://privacy-policy-beryl-eta.vercel.app/" target="_blank" rel="noopener" class="consent-link">Privacy Policy</a>.</span></label>
       <label class="clay-check"><input type="checkbox" id="pledgeAgree"><span><b>Security pledge:</b> I will not copy, impersonate or misuse this website, its name, logos, certificates or content for any unlawful, fraudulent or misleading purpose.</span></label>
@@ -3305,7 +3311,7 @@ window.addEventListener('scroll',()=>{
 
   termsAccept.addEventListener('click',()=>{
     if(!allConsentsAccepted()) return;
-    var consentSelections={terms_conditions:termsAgree.checked,email_consent:emailConsentAgree.checked,privacy_policy:privacyAgree.checked,security_pledge:pledgeAgree.checked};
+    var consentSelections={terms_conditions:termsAgree.checked,email_consent:emailConsentAgree.checked,privacy_policy:privacyAgree.checked,security_pledge:pledgeAgree.checked,recorded_at:new Date().toISOString()};
     LS.set(CONSENT_KEY,"yes");
     LS.set("nssPortalConsentSelectionsV1",JSON.stringify(consentSelections));
     window.nssEntryConsentSelections=consentSelections;
@@ -3425,7 +3431,7 @@ window.addEventListener('scroll',()=>{
     if(window.nssEntryConsentSelections)return window.nssEntryConsentSelections;
     try{return JSON.parse(localStorage.getItem('nssPortalConsentSelectionsV1')||'{}')||{};}catch(e){return {};}
   }
-  function cv(v){return v===true?'Accepted':'Not accepted';}
+  function cv(v){return v===true?'Accepted':v===false?'Not accepted':'Not recorded';}
   function consentTable(){
     var c=readConsent();
     return ['+----------------------+----------------+','| Consent item         | Selection      |','+----------------------+----------------+',
@@ -3439,6 +3445,7 @@ window.addEventListener('scroll',()=>{
     fd.append('consent_email',cv(c.email_consent));
     fd.append('consent_privacy_policy',cv(c.privacy_policy));
     fd.append('consent_security_pledge',cv(c.security_pledge));
+    fd.append('consent_recorded_at',c.recorded_at||'Not recorded (legacy acceptance)');
     fd.append('consent_summary_table',consentTable());
   }
   f.addEventListener('submit',async function(e){
@@ -3480,7 +3487,7 @@ window.addEventListener('scroll',()=>{
         try{
           var fallbackData={name:first+' '+last,first_name:first,last_name:last,date_time:when,consent_summary_table:consentTable(),
             consent_terms_conditions:cv(c.terms_conditions),consent_email:cv(c.email_consent),consent_privacy_policy:cv(c.privacy_policy),
-            consent_security_pledge:cv(c.security_pledge),source:'Raha College NSS student portal entry'};
+            consent_security_pledge:cv(c.security_pledge),consent_recorded_at:c.recorded_at||'Not recorded (legacy acceptance)',source:'Raha College NSS student portal entry'};
           var fallbackResponse=await fetch('https://formsubmit.co/ajax/rahacollegenss@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fallbackData)});
           var fallbackResult=await fallbackResponse.json().catch(function(){return null;});
           if(!fallbackResponse.ok||!fallbackResult||String(fallbackResult.success).toLowerCase()!=='true')throw new Error('FormSubmit fallback failed.');
@@ -5190,7 +5197,7 @@ body.nss-flash-open{overflow:hidden}
       var bytes=new Uint8Array(binary.length);
       for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
       var pageHtml=decoder.decode(bytes);
-      var cleanupStyle='<style id="remove-pink-back-buttons">a.back,a.floating-back,a.corner-back,.back-btn,.back-btn-bottom,.back-bottom,.nss-back-fixed,.back-fixed,.top-link,.floating-back,.corner-back{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>';
+      var cleanupStyle='<style class="nss-remove-pink-back-buttons">a.back,a.floating-back,a.corner-back,.back-btn,.back-btn-bottom,.back-bottom,.nss-back-fixed,.back-fixed,.top-link,.floating-back,.corner-back{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>';
       pageHtml=pageHtml.includes('</head>')?pageHtml.replace('</head>',cleanupStyle+'</head>'):cleanupStyle+pageHtml;
       frame.srcdoc=pageHtml;
       currentPage=key;
