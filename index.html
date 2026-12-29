@@ -3117,7 +3117,7 @@ const volunteers = [
   {name:'Monashree Devi', role:'NSS Volunteer', image:'https://i.ibb.co/C56F1Ck5/Whats-App-Image-2026-11-30-at-5-15-08-PM.jpg'},
   {name:'Sivam Paul', role:'NSS Volunteer', image:'https://i.ibb.co/0pRCmdGr/Whats-App-Image-2026-11-30-at-5-54-22-PM.jpg'},
   {name:'Rajashree Deka', role:'NSS Volunteer', image:'https://i.ibb.co/WvLWrCrC/Whats-App-Image-2026-11-30-at-5-21-15-PM.jpg'},
-  {name:'Sameer Dewri', role:'NSS Volunteer', image:'https://i.ibb.co/nN6HHdCJ/Whats-App-Image-2026-11-30-at-5-37-40-PM.jpg'},
+  {name:'Tushar Dewri', role:'NSS Volunteer', image:'https://i.ibb.co/nN6HHdCJ/Whats-App-Image-2026-11-30-at-5-37-40-PM.jpg'},
   {name:'Rakesh Dewri', role:'NSS Volunteer', image:'https://i.ibb.co/MQQMvXL/IMG-20261130-WA0177.jpg'},
   {name:'Anima Englengpi', role:'NSS Volunteer', image:'https://i.ibb.co/3525DpZk/Whats-App-Image-2026-11-30-at-5-40-30-PM.jpg'},
   {name:'Junali Das', role:'NSS Volunteer', image:'https://i.ibb.co/XwcpNgZ/IMG-20261130-WA0165.jpg'},
@@ -5202,7 +5202,17 @@ body.nss-flash-open{overflow:hidden}
       for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
       var pageHtml=decoder.decode(bytes);
       var cleanupStyle='<style class="nss-remove-pink-back-buttons">a.back,a.floating-back,a.corner-back,.back-btn,.back-btn-bottom,.back-bottom,.nss-back-fixed,.back-fixed,.top-link,.floating-back,.corner-back{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>';
-      pageHtml=pageHtml.includes('</head>')?pageHtml.replace('</head>',cleanupStyle+'</head>'):cleanupStyle+pageHtml;
+      pageHtml=pageHtml.includes('</head>')?pageHtml.replace('</head>',cleanupStyle+'
+<style id="camp-gallery-remove-outer-frame">
+/* Keep the existing carousel layout while removing its pale outer panel. */
+#camp-gallery .camp-carousel,
+html[data-nss-theme] #camp-gallery .camp-carousel {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+</style>
+</head>'):cleanupStyle+pageHtml;
       frame.srcdoc=pageHtml;
       currentPage=key;
       shell.classList.add('is-open');
