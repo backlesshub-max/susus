@@ -5212,6 +5212,66 @@ html[data-nss-theme] #camp-gallery .camp-carousel {
   box-shadow:none!important;
 }
 </style>
+
+<style id="camp-gallery-frame-image-fix">
+/* Remove the pale outer card entirely, including theme-specific overrides. */
+#homeView > section#camp-gallery .camp-carousel,
+html[data-nss-theme] #homeView > section#camp-gallery .camp-carousel,
+#camp-gallery .camp-carousel,
+html[data-nss-theme] #camp-gallery .camp-carousel{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  border-radius:0!important;
+}
+/* Let the gallery stage blend into the selected section background. */
+#camp-gallery .camp-viewport,
+html[data-nss-theme] #camp-gallery .camp-viewport{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+/* Give the image stage a definite height so lazy-loaded images have a real box. */
+#camp-gallery:not(.is-grid) .camp-image-wrap{
+  width:100%!important;
+  height:clamp(300px,58vh,620px)!important;
+  min-height:0!important;
+  max-height:62vh!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+}
+#camp-gallery:not(.is-grid) .camp-slide img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  image-rendering:auto!important;
+  transform:none!important;
+  filter:none!important;
+  background:transparent!important;
+}
+/* Keep portrait images comfortably sized on phones without cropping them. */
+@media(max-width:620px){
+  #camp-gallery:not(.is-grid) .camp-image-wrap{
+    height:clamp(260px,54svh,500px)!important;
+    max-height:54svh!important;
+  }
+  #camp-gallery:not(.is-grid) .camp-slide img{
+    height:100%!important;
+    max-height:100%!important;
+    object-fit:contain!important;
+  }
+}
+</style>
 </head>'):cleanupStyle+pageHtml;
       frame.srcdoc=pageHtml;
       currentPage=key;
