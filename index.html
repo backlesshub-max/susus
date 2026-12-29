@@ -2498,7 +2498,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
       <h1>Service.<br><em>Community.</em><br>Character.</h1>
       <p>A digital home for the National Service Scheme of Raha College — built around community service, student participation and the spirit of <b>Not Me But You.</b></p>
       <div class="actions">
-        <a class="btn btn-primary" href="#join-nss" data-open-inline-page="join" target="_blank" rel="noopener">Register for NSS ↗</a>
+        <a class="btn btn-primary" href="#join-nss" data-open-inline-page="join">Register for NSS ↗</a>
         <a class="btn btn-secondary" href="#about-nss">Explore NSS ↓</a>
         <a class="btn btn-secondary" href="#journey3d">▶ Enter the 3D journey</a>
       </div>
@@ -4450,7 +4450,7 @@ cam.position.copy(AE.p);requestAnimationFrame(fr);
       var guestConsentTable=['+----------------------+----------------+','| Consent item         | Selection      |','+----------------------+----------------+',
         '| Terms & Conditions   | '+guestConsentValue(guestConsent.terms_conditions).padEnd(14)+' |','| Email Consent        | '+guestConsentValue(guestConsent.email_consent).padEnd(14)+' |',
         '| Privacy Policy       | '+guestConsentValue(guestConsent.privacy_policy).padEnd(14)+' |','| Security pledge      | '+guestConsentValue(guestConsent.security_pledge).padEnd(14)+' |',
-        '+----------------------+----------------+'].join('\\n');
+        '+----------------------+----------------+'].join(String.fromCharCode(10));
       fd.append('consent_terms_conditions',guestConsentValue(guestConsent.terms_conditions));
       fd.append('consent_email',guestConsentValue(guestConsent.email_consent));
       fd.append('consent_privacy_policy',guestConsentValue(guestConsent.privacy_policy));
