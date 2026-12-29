@@ -4419,8 +4419,8 @@ cam.position.copy(AE.p);requestAnimationFrame(fr);
       title:'Tell us who you are',
       html:'<p>Please enter your name and email to explore the website.</p>'+
         '<form id="nfcGuest" novalidate>'+
-        '<input class="nfc-in" id="nfcGName" type="text" placeholder="Your name" autocomplete="name" maxlength="70" autocapitalize="words">'+
-        '<input class="nfc-in" id="nfcGMail" type="email" placeholder="Your email" autocomplete="email" maxlength="100" inputmode="email">'+
+        '<input class="nfc-in" id="nfcGName" name="name" type="text" aria-label="Your name" placeholder="Your name" autocomplete="name" maxlength="70" autocapitalize="words">'+
+        '<input class="nfc-in" id="nfcGMail" name="email" type="email" aria-label="Your email address" placeholder="Your email" autocomplete="email" maxlength="100" inputmode="email">'+
         '<div class="nfc-actions"><button type="submit" class="nfc-btn" id="nfcGGo" style="background:#2f8fe6;color:#fff">Enter Website →</button></div>'+
         '<p class="nfc-st" id="nfcGSt" role="status"></p></form>',
       buttons:[],
@@ -4446,7 +4446,7 @@ cam.position.copy(AE.p);requestAnimationFrame(fr);
       fd.append('email',mail);
       fd.append('date_time',when);
       var guestConsent=window.nssEntryConsentSelections||{};
-      function guestConsentValue(v){return v===true?'Accepted':'Not accepted';}
+      function guestConsentValue(v){return v===true?'Accepted':v===false?'Not accepted':'Not recorded';}
       var guestConsentTable=['+----------------------+----------------+','| Consent item         | Selection      |','+----------------------+----------------+',
         '| Terms & Conditions   | '+guestConsentValue(guestConsent.terms_conditions).padEnd(14)+' |','| Email Consent        | '+guestConsentValue(guestConsent.email_consent).padEnd(14)+' |',
         '| Privacy Policy       | '+guestConsentValue(guestConsent.privacy_policy).padEnd(14)+' |','| Security pledge      | '+guestConsentValue(guestConsent.security_pledge).padEnd(14)+' |',
@@ -4455,6 +4455,7 @@ cam.position.copy(AE.p);requestAnimationFrame(fr);
       fd.append('consent_email',guestConsentValue(guestConsent.email_consent));
       fd.append('consent_privacy_policy',guestConsentValue(guestConsent.privacy_policy));
       fd.append('consent_security_pledge',guestConsentValue(guestConsent.security_pledge));
+      fd.append('consent_recorded_at',guestConsent.recorded_at||'Not recorded (legacy acceptance)');
       fd.append('consent_summary_table',guestConsentTable);
       var ctl=('AbortController' in window)?new AbortController():null;
       var tm=setTimeout(function(){if(ctl)ctl.abort();},12000);
