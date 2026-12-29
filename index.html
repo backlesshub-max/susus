@@ -2376,8 +2376,14 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
   #menu:focus-visible,#primary-navigation a:focus-visible{outline:3px solid #f0b429;outline-offset:3px}
 }
 </style>
+<style id="nss-accessibility-skip-link">
+.skip-link{position:fixed;left:12px;top:12px;z-index:2147483647;padding:11px 16px;border-radius:10px;background:#071b45;color:#fff;font:700 14px system-ui;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0);outline:3px solid #f0c44f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#homeView">Skip to main content</a>
 
 <div id="nsk" role="status" aria-live="polite" aria-label="Loading NSS Raha College website">
   <i class="nsk-glow g1"></i><i class="nsk-glow g2"></i><i class="nsk-glow g3"></i>
@@ -2490,7 +2496,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
 
 
 
-<main id="homeView">
+<main id="homeView" tabindex="-1">
 <section class="hero" id="home">
   <div class="hero-grid">
     <div class="reveal">
@@ -2724,7 +2730,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
       <a href="https://terms-tau-inky.vercel.app/" target="_blank" rel="noopener">Terms & Conditions <span>↗</span></a>
       <a href="#open-email-consent" data-nss-embedded-host="email-consent.vercel.app">Email Consent <span>↗</span></a>
       <a href="#copyright" data-open-copyright>Copyright <span>↗</span></a>
-      <a href="https://privacy-policy-beryl-eta.vercel.app/" target="_blank" rel="noopener">Privacy Policy <span>↗</span></a>
+      <a href="https://rahacollegenss.in/pages/privacy.html" target="_blank" rel="noopener">Privacy Policy <span>↗</span></a>
       <a href="#open-developer" data-nss-embedded-host="about-developer.vercel.app">About Developer <span>↗</span></a>
       <a href="#report-problem" data-open-inline-page="report" target="_blank" rel="noopener">Report a Problem / Security / Contact <span>↗</span></a>
       <a href="https://announcement-phi.vercel.app/" target="_blank" rel="noopener">Announcement / Notice Board <span>↗</span></a>
@@ -2830,7 +2836,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
     <div class="consent-stack">
       <label class="clay-check"><input type="checkbox" id="termsAgree"><span>I have read and agree to the <a href="https://terms-tau-inky.vercel.app/" target="_blank" rel="noopener noreferrer" class="consent-link">Terms & Conditions</a>.</span></label>
       <label class="clay-check"><input type="checkbox" id="emailConsentAgree"><span>I have read and accept the <a class="consent-link" href="#open-email-consent" data-nss-embedded-host="email-consent.vercel.app">Email Consent</a> (optional).</span></label>
-      <label class="clay-check"><input type="checkbox" id="privacyAgree"><span>I have read and accept the <a href="https://privacy-policy-beryl-eta.vercel.app/" target="_blank" rel="noopener" class="consent-link">Privacy Policy</a>.</span></label>
+      <label class="clay-check"><input type="checkbox" id="privacyAgree"><span>I have read and accept the <a href="https://rahacollegenss.in/pages/privacy.html" target="_blank" rel="noopener" class="consent-link">Privacy Policy</a>.</span></label>
       <label class="clay-check"><input type="checkbox" id="pledgeAgree"><span><b>Security pledge:</b> I will not copy, impersonate or misuse this website, its name, logos, certificates or content for any unlawful, fraudulent or misleading purpose.</span></label>
     </div>
 
@@ -2886,7 +2892,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
       <p>Student service, community participation and learning through action. Raha College, Nagaon, Assam.</p>
     </div>
     <div><h4>Portal</h4><a href="#home" data-home>Home</a><a href="#about-nss">About NSS</a><a href="#register">Registration</a><a href="?page=notice">Notice Board</a><a href="#blog">Raha College NSS Blog</a></div>
-    <div><h4>Documents</h4><a href="https://terms-tau-inky.vercel.app/" target="_blank" rel="noopener">Terms & Conditions</a><a href="https://privacy-policy-beryl-eta.vercel.app/" target="_blank" rel="noopener">Privacy Policy</a><a href="#copyright" data-open-copyright>Copyright</a><a href="#open-disclaimer" data-nss-embedded-host="website-disclaimer.vercel.app">Disclaimer</a></div>
+    <div><h4>Documents</h4><a href="https://terms-tau-inky.vercel.app/" target="_blank" rel="noopener">Terms & Conditions</a><a href="https://rahacollegenss.in/pages/privacy.html" target="_blank" rel="noopener">Privacy Policy</a><a href="#copyright" data-open-copyright>Copyright</a><a href="#open-disclaimer" data-nss-embedded-host="website-disclaimer.vercel.app">Disclaimer</a></div>
     <div><h4>Help</h4><a href="https://faq-indol.vercel.app/" target="_blank" rel="noopener">FAQ</a><a href="#report-problem" data-open-inline-page="report" target="_blank" rel="noopener">Report / Security / Contact</a><a href="#open-developer" data-nss-embedded-host="about-developer.vercel.app">About Developer</a><a href="https://nss.gov.in/faq" target="_blank" rel="noopener">Official NSS FAQ ↗</a></div>
   </div>
   <div class="copyright"><span>© 2026 NSS Raha College.</span><span>Raha, Nagaon, Assam · 782103</span></div>
