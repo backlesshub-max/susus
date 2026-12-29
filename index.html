@@ -3409,61 +3409,52 @@ window.addEventListener('scroll',()=>{
 <script id="web3forms-visitor">
 (function(){
   var f=document.getElementById('visitorForm');if(!f)return;
-  var ipP=null;
-  var button=document.getElementById('nameEnter');
-  var status=document.getElementById('visitorSubmitStatus');
-
-  function getIP(){
-    if(ipP)return ipP;
-    ipP=new Promise(function(res){
-      var done=false,t=setTimeout(function(){if(!done){done=true;res('unavailable');}},3000);
-      try{
-        fetch('https://api.ipify.org?format=json',{cache:'no-store'})
-          .then(function(r){if(!r.ok)throw new Error('IP lookup failed');return r.json();})
-          .then(function(j){if(!done){done=true;clearTimeout(t);res((j&&j.ip)||'unavailable');}})
-          .catch(function(){if(!done){done=true;clearTimeout(t);res('unavailable');}});
-      }catch(e){if(!done){done=true;clearTimeout(t);res('unavailable');}}
-    });
-    return ipP;
+  var button=document.getElementById('nameEnter'),status=document.getElementById('visitorSubmitStatus');
+  function readConsent(){
+    if(window.nssEntryConsentSelections)return window.nssEntryConsentSelections;
+    try{return JSON.parse(localStorage.getItem('nssPortalConsentSelectionsV1')||'{}')||{};}catch(e){return {};}
   }
-  f.addEventListener('focusin',getIP,{once:true});
-
+  function cv(v){return v===true?'Accepted':'Not accepted';}
+  function consentTable(){
+    var c=readConsent();
+    return ['+----------------------+----------------+','| Consent item         | Selection      |','+----------------------+----------------+',
+      '| Terms & Conditions   | '+cv(c.terms_conditions).padEnd(14)+' |','| Email Consent        | '+cv(c.email_consent).padEnd(14)+' |',
+      '| Privacy Policy       | '+cv(c.privacy_policy).padEnd(14)+' |','| Security pledge      | '+cv(c.security_pledge).padEnd(14)+' |',
+      '+----------------------+----------------+'].join('\\n');
+  }
+  function appendConsentFields(fd){
+    var c=readConsent();
+    fd.append('consent_terms_conditions',cv(c.terms_conditions));
+    fd.append('consent_email',cv(c.email_consent));
+    fd.append('consent_privacy_policy',cv(c.privacy_policy));
+    fd.append('consent_security_pledge',cv(c.security_pledge));
+    fd.append('consent_summary_table',consentTable());
+  }
   f.addEventListener('submit',async function(e){
     e.preventDefault();
-    var nn=window.nssNormName||function(v){return String(v||'').normalize('NFKC').replace(/\s+/g,' ').trim();};
-    var first=nn(f.elements.first_name.value);
-    var last=nn(f.elements.last_name.value);
+    var nn=window.nssNormName||function(v){return String(v||'').normalize('NFKC').replace(/\\s+/g,' ').trim();};
+    var first=nn(f.elements.first_name.value),last=nn(f.elements.last_name.value);
     var problem=window.nssCheckNames?window.nssCheckNames(first,last):{field:'first',message:'Validation unavailable. Please reload the page.'};
     if(problem){
       if(window.nssShowNameAlert)window.nssShowNameAlert(problem.message,problem.field);
       if(status)status.textContent='';
-      if(problem.field==='first')f.elements.first_name.focus();
-      else f.elements.last_name.focus();
+      if(problem.field==='first')f.elements.first_name.focus();else f.elements.last_name.focus();
       if(button){button.disabled=false;button.textContent='Enter Portal →';}
-      var loader=document.getElementById('firstLoader');
-      if(loader)loader.classList.add('hidden');
+      var loader=document.getElementById('firstLoader');if(loader)loader.classList.add('hidden');
       return;
     }
-    f.elements.first_name.value=first;
-    f.elements.last_name.value=last;
+    f.elements.first_name.value=first;f.elements.last_name.value=last;
     if(button){button.disabled=true;button.textContent='Submitting…';}
     if(status)status.textContent='Submitting your entry…';
     try{
-      var ip=await getIP();
       var when;
       try{when=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';}
       catch(x){when=new Date().toISOString();}
       var KEYS=[f.elements.access_key.value,'bda9b3c2-d52d-4fe7-a01b-8e5e89d7f45b'];
       async function sendTo(key,isBackup){
-        var fd=new FormData();
-        fd.append('access_key',key);
-        fd.append('first_name',first);
-        fd.append('last_name',last);
-        fd.append('date_time',when);
-        fd.append('ip_address',ip);
-        if(isBackup)fd.append('note','Sent through the backup Web3Forms key');
-        var ctl=('AbortController' in window)?new AbortController():null;
-        var tm=setTimeout(function(){if(ctl)ctl.abort();},12000);
+        var fd=new FormData();fd.append('access_key',key);fd.append('first_name',first);fd.append('last_name',last);fd.append('date_time',when);
+        appendConsentFields(fd);if(isBackup)fd.append('note','Sent through the backup Web3Forms key');
+        var ctl=('AbortController' in window)?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort();},12000);
         try{
           var response=await fetch(f.action,{method:'POST',body:fd,signal:ctl?ctl.signal:undefined});
           var result=await response.json().catch(function(){return null;});
@@ -3471,19 +3462,15 @@ window.addEventListener('scroll',()=>{
           return true;
         }finally{clearTimeout(tm);}
       }
-      /* Primary key first; the backup key is used only if the primary is full or cannot send. */
       var sent=false;
-      for(var k=0;k<KEYS.length&&!sent;k++){
-        try{sent=await sendTo(KEYS[k],k>0);}catch(err1){sent=false;}
-      }
+      for(var k=0;k<KEYS.length&&!sent;k++){try{sent=await sendTo(KEYS[k],k>0);}catch(err1){sent=false;}}
       if(!sent){
-        /* Last-resort FormSubmit fallback is for student entries only. */
+        var c=readConsent();
         try{
-          var fallbackData={name:first+' '+last,first_name:first,last_name:last,date_time:when,source:'Raha College NSS student portal entry'};
-          var fallbackResponse=await fetch('https://formsubmit.co/ajax/rahacollegenss@gmail.com',{
-            method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-            body:JSON.stringify(fallbackData)
-          });
+          var fallbackData={name:first+' '+last,first_name:first,last_name:last,date_time:when,consent_summary_table:consentTable(),
+            consent_terms_conditions:cv(c.terms_conditions),consent_email:cv(c.email_consent),consent_privacy_policy:cv(c.privacy_policy),
+            consent_security_pledge:cv(c.security_pledge),source:'Raha College NSS student portal entry'};
+          var fallbackResponse=await fetch('https://formsubmit.co/ajax/rahacollegenss@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fallbackData)});
           var fallbackResult=await fallbackResponse.json().catch(function(){return null;});
           if(!fallbackResponse.ok||!fallbackResult||String(fallbackResult.success).toLowerCase()!=='true')throw new Error('FormSubmit fallback failed.');
           sent=true;
@@ -3492,15 +3479,11 @@ window.addEventListener('scroll',()=>{
       if(!sent)throw new Error('Both Web3Forms keys and FormSubmit fallback failed.');
       try{localStorage.setItem('nssVisitorNameV2',first+'|'+last);}catch(x){}
       if(status)status.textContent='Entry submitted successfully. Welcome!';
-      var loader=document.getElementById('firstLoader');
-      if(loader)loader.classList.add('hidden');
-      var overlay=document.getElementById('nameOverlay');
-      if(overlay)overlay.classList.add('hidden');
-      document.body.classList.remove('entry-locked');
-      window.scrollTo({top:0,behavior:'auto'});
+      var loader=document.getElementById('firstLoader');if(loader)loader.classList.add('hidden');
+      var overlay=document.getElementById('nameOverlay');if(overlay)overlay.classList.add('hidden');
+      document.body.classList.remove('entry-locked');window.scrollTo({top:0,behavior:'auto'});
     }catch(err){
-      var loader=document.getElementById('firstLoader');
-      if(loader)loader.classList.add('hidden');
+      var loader=document.getElementById('firstLoader');if(loader)loader.classList.add('hidden');
       if(status)status.textContent='Unable to submit right now. Please check your connection and try again.';
       if(button){button.disabled=false;button.textContent='Try Again →';}
     }
