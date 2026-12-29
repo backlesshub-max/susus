@@ -2461,7 +2461,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
       <div class="logo" aria-label="NSS circular logo"></div>
       <div><strong>NSS RAHA COLLEGE</strong><span>National Service Scheme</span></div>
     </a>
-    <nav class="navlinks">
+    <nav class="navlinks" id="primary-navigation" aria-label="Primary navigation">
       <a href="#home" data-home>Home</a>
       <a href="#about-nss">About NSS</a>
       <a href="#leadership">Leadership</a>
@@ -2469,9 +2469,9 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
       <a href="#gallery">Gallery</a>
       <a href="#volunteers">Volunteers</a>
       <a href="#blog">Blog</a>
-      <a href="#join-nss" data-open-inline-page="join" target="_blank" rel="noopener" class="nav-cta">Register</a>
+      <a href="#join-nss" data-open-inline-page="join" class="nav-cta">Register</a>
     </nav>
-    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
   </div>
 </header>
 
@@ -2817,7 +2817,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
       <li>Do not use the NSS name, college information, logos, certificates or website content to impersonate the institution or mislead other people.</li>
       <li>External pages linked from this portal may have their own terms, privacy policies and conditions.</li>
       <li>You are responsible for the information you choose to submit through any external form or service.</li>
-      <li>When you enter the portal for the first time, the visitor form sends your first name, last name, submission date/time and public IP address to Web3Forms for visitor-entry records. Your public IP is looked up through ipify. See the Privacy Policy for details.</li>
+      <li>When you enter the portal for the first time, the visitor form sends your name, submission date/time and the four consent selections you make to Web3Forms for visitor-entry records. The visitor form does not request or send your IP address.</li>
       <li>For official information, verify important matters with Raha College / NSS through approved institutional channels.</li>
     </ul>
 
@@ -3128,7 +3128,7 @@ const pageContent = {
   terms:{title:'Terms & Conditions',eyebrow:'Portal Terms',body:`<p>This website is an informational NSS portal. Information, images and links should be used for legitimate educational and institutional purposes.</p><ul><li>Do not submit false identity or volunteer information.</li><li>Do not misuse NSS certificates or ID cards.</li><li>External links are governed by their respective websites.</li><li>Institutional information should be verified with Raha College where required.</li></ul>`},
   'email-consent':{title:'Email Sending Consent',eyebrow:'Communication',body:`<p>If you choose an email-based contact or registration enquiry, your email client will open with a pre-addressed message. No email is silently sent by this website.</p><p>By choosing to send an email, you are voluntarily sharing the information contained in that message with the recipient.</p>`},
   copyright:{title:'Copyright',eyebrow:'Content Rights',body:`<p>Raha College institutional names, marks and official material remain subject to their respective rights. Third-party images are linked from their published sources. Do not present third-party material as your own.</p>`},
-  privacy:{title:'Privacy Policy',eyebrow:'Privacy',body:`<p>This portal stores your consent choice and the name you enter in your browser's local storage so that the entry screens are not repeatedly shown on the same browser/device.</p><p>On first entry, the visitor form sends the first name, last name, submission date/time and public IP address to Web3Forms. Teachers and outside visitors, who are not in the student list, instead send only their name, email address and submission date/time to a separate Web3Forms form; their IP address is not collected. The public IP address is requested from the ipify service. These details are submitted for visitor-entry records; they are not used to create an NSS registration or certificate.</p><p>Web3Forms and ipify are external services and process requests under their own privacy terms. This website does not specify or control their data-retention periods. Do not enter information you do not wish to share. You can clear this site's local storage in your browser to remove the locally saved consent/name state.</p><p>Other external links may collect information under their own privacy policies. Contact the website administrator if you have a question about this visitor form.</p>`},
+  privacy:{title:'Privacy Policy',eyebrow:'Privacy',body:`<p>This portal stores your consent choice and the name you enter in your browser's local storage so that the entry screens are not repeatedly shown on the same browser/device.</p><p>On first entry, the visitor form sends the name you provide, submission date/time and the four consent selections you make to Web3Forms for visitor-entry records. The website code does not request, look up or send your IP address through the visitor form. Teachers and outside visitors may also submit their name and email address through a separate Web3Forms form. These details are used for visitor-entry records, not to create an NSS registration or certificate.</p><p>Web3Forms is an external service and processes submitted information under its own privacy terms. This website does not control the service provider’s retention practices or routine infrastructure/security logs. Do not enter information you do not wish to share. You can clear this site’s local storage in your browser to remove the locally saved consent/name state.</p><p>Other external links may collect information under their own privacy policies. Contact the website administrator if you have a question about this visitor form.</p>`},
   developer:{title:'About Developer',eyebrow:'Developer',body:`<p>This is the official NSS portal of Raha College, designed and developed for the Raha College NSS unit. It is built with HTML, CSS and vanilla JavaScript with responsive layouts, scroll-reveal motion and touch-friendly components.</p><p>For the developer profile, please use the About Developer link in the portal quick links.</p>`},
   report:{title:'Report a Problem / Security / Contact',eyebrow:'Support',body:`<p>For a website problem, security concern or institutional correction, contact Raha College through its official contact channels.</p><p><b>Email:</b> collegeraha@yahoo.in<br><b>Phone:</b> 03672-285998 / 03672-285010</p><div class="actions"><a class="btn btn-primary" href="mailto:collegeraha@yahoo.in?subject=NSS%20Website%20Report">Email Raha College</a></div>`},
   notice:{title:'Announcement / Notice Board',eyebrow:'Notice Board',body:`<p>Official NSS announcements, registration dates, camp notices and meeting notices are shared through the Raha College notice board.</p><div class="notice">Only approved NSS and college announcements are published. Please check the official Raha College notice board for the latest notices.</div><div class="actions"><a class="btn btn-blue" href="https://www.rahacollege.co.in/notice.php" target="_blank" rel="noopener">Open Official College Notice Board ↗</a></div>`},
@@ -3294,7 +3294,10 @@ window.addEventListener('scroll',()=>{
 
   termsAccept.addEventListener('click',()=>{
     if(!allConsentsAccepted()) return;
+    var consentSelections={terms_conditions:termsAgree.checked,email_consent:emailConsentAgree.checked,privacy_policy:privacyAgree.checked,security_pledge:pledgeAgree.checked};
     LS.set(CONSENT_KEY,"yes");
+    LS.set("nssPortalConsentSelectionsV1",JSON.stringify(consentSelections));
+    window.nssEntryConsentSelections=consentSelections;
     hide(termsOverlay);
     // Name collection is also first-visit only.
     if(!hasValidName()){
@@ -4999,7 +5002,7 @@ body.inline-page-open{overflow:hidden}
     if(previousFocus && typeof previousFocus.focus==='function') previousFocus.focus();
   }
   function removePinkBackButtons(html){
-    const cleanupStyle='<style id="remove-pink-back-buttons">a.back,a.floating-back,a.corner-back,.back-btn,.back-btn-bottom,.back-bottom,.nss-back-fixed,.back-fixed,.top-link,.floating-back,.corner-back{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>';
+    const cleanupStyle='<style class="nss-remove-pink-back-buttons">a.back,a.floating-back,a.corner-back,.back-btn,.back-btn-bottom,.back-bottom,.nss-back-fixed,.back-fixed,.top-link,.floating-back,.corner-back{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>';
     return String(html).includes('</head>') ? String(html).replace('</head>',cleanupStyle+'</head>') : cleanupStyle+String(html);
   }
   function openInlinePage(kind,event){
