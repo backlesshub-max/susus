@@ -3723,7 +3723,7 @@ try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!MOB,powerPreference:'high-pe
 sec.style.display='block';
 R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
 const S=new THREE.Scene();const SK=document.createElement('canvas');SK.width=2;SK.height=256;const SKC=SK.getContext('2d');S.background=new THREE.CanvasTexture(SK);function paintSky(a,b,c){const g=SKC.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(.6,b);g.addColorStop(1,c);SKC.fillStyle=g;SKC.fillRect(0,0,2,256);S.background.needsUpdate=true}paintSky('#4f8fd6','#a9d3ee','#e8f1ef');S.fog=new THREE.FogExp2(0xcfe2ec,.00215);
-const cam=new THREE.PerspectiveCamera(50,1,.5,1800); // Keep the 590-unit atmospheric sky dome fully inside the camera far plane throughout the flight path.
+const cam=new THREE.PerspectiveCamera(50,1,.15,1800); // Keep the 590-unit atmospheric sky dome fully inside the camera far plane throughout the flight path.
 const hemi=new THREE.HemisphereLight(0xe8f6ff,0x3c6b3a,.85);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1d0,1.1);sun.position.set(-50,90,60);sun.castShadow=true;
 const sz=MOB?1024:2048;sun.shadow.mapSize.set(sz,sz);Object.assign(sun.shadow.camera,{left:-85,right:85,top:65,bottom:-65,near:10,far:280});sun.shadow.bias=-.0004;S.add(sun);
@@ -4134,7 +4134,7 @@ const OV={p:new THREE.Vector3(70,78,92),l:new THREE.Vector3(0,0,2)},AE={p:new TH
 const ss=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)},cl01=t=>Math.min(1,Math.max(0,t));
 let target=0,cur=0,tmpL=AE.l.clone();
 function frame(p){const u=cl01((p-.07)/.86),ub=u-.045,ge=ss(cl01((ub-(UGT-.115))/.045))*(1-ss(cl01((ub-(UGT-.04))/.03))),back=TOUR.getPointAt(cl01(ub-.03*ge)),ahead=TOUR.getPointAt(cl01(u+.02)),look=ahead.clone();look.y=1;
- const gb=REG.big.pos,hgt=(9+4*Math.sin(u*Math.PI*6))*(1-.6*(1-cl01(Math.abs(back.z+21)/16))),pos=back.clone();pos.y=hgt;const gs=ss(cl01(2.4-Math.abs(u-GU)/.04));{const gp=REG.g1.pos;look.lerp(new THREE.Vector3(gp.x,8.6,gp.z),ge*.92);pos.y+=(6.4-pos.y)*ge}{const pr=cam.aspect<1;look.lerp(new THREE.Vector3(gb.x,.3,gb.z+(pr?1:0)),gs);pos.y+=((pr?15:12)-pos.y)*gs*.8}
+ const gb=REG.big.pos,flightY=9+4*Math.sin(u*Math.PI*6),pos=back.clone();pos.y=THREE.MathUtils.lerp(flightY,2.15,ge);const gs=ss(cl01(2.4-Math.abs(u-GU)/.04));{if(ge>.001){const tangent=TOUR.getTangentAt(cl01(u+.035)).normalize(),roadLook=back.clone().add(tangent.multiplyScalar(18));roadLook.y=1.65;look.lerp(roadLook,ge*.96)}}{const pr=cam.aspect<1;look.lerp(new THREE.Vector3(gb.x,.3,gb.z+(pr?1:0)),gs);pos.y+=((pr?15:12)-pos.y)*gs*.8}
  const a=1-ss(p/.07),b=ss((p-.93)/.07);let P=pos,L=look;
  if(a>0){P=pos.clone().lerp(AE.p,a);L=look.clone().lerp(AE.l,a)}
  if(b>0){P=pos.clone().lerp(OV.p,b);L=look.clone().lerp(OV.l,b)}
