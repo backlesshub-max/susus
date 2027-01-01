@@ -64,10 +64,73 @@ body{overflow-x:hidden}
 .journey-fallback{height:auto!important;min-height:280px!important;display:block!important}.journey-fallback .stk{height:280px!important;min-height:280px!important}.journey-fallback canvas,.journey-fallback .vig,.journey-fallback #jbarw,.journey-fallback .jn{display:none!important}.journey-fallback .jl{position:relative;inset:auto;min-height:280px;opacity:1!important;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:32px;line-height:1.7;text-align:center}.journey-fallback .jl a{color:#b7edb5;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.hero-card,.hero-photo img{transition:none}}
 
+
+/* Standalone reliability fixes: preserve native document scrolling and sticky camera stage. */
+#journey3d{overflow:visible!important;position:relative!important;height:760vh!important;min-height:5600px!important}
+#journey3d .stk{position:sticky!important;top:0!important;height:100vh!important;height:100svh!important;min-height:500px!important}
+#journey3d canvas{z-index:1!important}
+#journey3d .vig,#journey3d .jt,#journey3d #jbarw,#journey3d .jc,#journey3d .jn{position:absolute;pointer-events:none}
+#journey3d .vig{inset:0;z-index:2}
+#journey3d .jt{top:0;left:0;right:0;display:flex;justify-content:space-between;pointer-events:auto}
+#journey3d .jt button{pointer-events:auto}
+#journey3d #jbarw{left:0;right:0;top:0}
+#journey3d .jc{z-index:5;pointer-events:none}
+#journey3d .jc a{pointer-events:auto}
+#journey3d .jn{top:50%;transform:translateY(-50%);display:flex;flex-direction:column;pointer-events:auto}
+@media(max-width:760px){#journey3d{height:680vh!important;min-height:4600px!important}}
+#before-after{padding:clamp(54px,8vw,100px) 20px;background:#f4f7fc;color:#071633}
+#before-after .ba-wrap{width:min(1120px,100%);margin:auto}
+#before-after h2{font:800 clamp(30px,5vw,54px) Manrope,sans-serif;margin:0 0 12px}
+#before-after .ba-intro{color:#5d6a80;line-height:1.7;margin:0 0 28px}
+#before-after .ba-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);gap:28px;align-items:center}
+#before-after .ba-stage{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:#dce6f7;isolation:isolate;box-shadow:0 18px 55px rgba(8,35,90,.15)}
+#before-after .ba-stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+#before-after .ba-stage img.ba-after{clip-path:inset(0 0 0 50%);z-index:2}
+#before-after .ba-stage img.ba-before{z-index:1}
+#before-after .ba-divider{position:absolute;z-index:4;top:0;bottom:0;left:50%;width:3px;background:white;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+#before-after .ba-divider:after{content:"↔";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#10276b;font-weight:900;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+#before-after .ba-tag{position:absolute;top:14px;z-index:5;padding:7px 11px;border-radius:99px;background:#10276b;color:#fff;font:800 10px Manrope,sans-serif;letter-spacing:.1em}
+#before-after .ba-tag.before{left:14px}#before-after .ba-tag.after{right:14px;background:#d71920}
+#before-after input{position:absolute;inset:0;width:100%;height:100%;z-index:7;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize;touch-action:pan-y}
+#before-after input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:4px;height:100%;background:transparent}
+#before-after input::-moz-range-thumb{width:4px;height:100%;border:0;background:transparent}
+#before-after .ba-copy{padding:26px;border-radius:22px;background:#fff;border:1px solid rgba(8,35,90,.12);box-shadow:0 12px 35px rgba(8,35,90,.07)}
+#before-after .ba-copy h3{font:800 24px Manrope,sans-serif;margin:0 0 10px}
+#before-after .ba-copy p{color:#5d6a80;line-height:1.75;margin:0}
+@media(max-width:760px){#before-after .ba-grid{grid-template-columns:1fr;gap:18px}#before-after .ba-copy{padding:20px}}
+
 </style>
 </head>
 <body>
 <section id="journey3d" aria-label="Raha College NSS — scroll-directed 3D film"><div class="stk"><canvas></canvas><div class="vig"></div><div id="jbarw"><div id="jbar"></div></div><div class="jt"><span id="jtxt">FILM 0%</span><div style="display:flex;gap:8px;flex-shrink:0"><button id="jauto" type="button" aria-pressed="false">▶ Auto-play</button><button id="jskip" class="jskip" type="button" aria-label="Skip the 3D film and explore the NSS website">Skip ↓</button></div></div><div class="jl">BUILDING THE 3D WORLD…</div></div></section>
+
+<section id="before-after" aria-label="NSS camp before and after photo comparison">
+  <div class="ba-wrap">
+    <h2>Before &amp; After</h2>
+    <p class="ba-intro">Move the slider to compare two photographs from the Raha College NSS campus cleanliness drive.</p>
+    <div class="ba-grid">
+      <div class="ba-stage">
+        <img class="ba-before" src="/assets/images/raha-college-nss-campus-cleanliness-drive-01.webp" alt="Raha College NSS campus cleanliness drive before view" loading="eager" decoding="async">
+        <img class="ba-after" id="standaloneAfter" src="/assets/images/raha-college-nss-campus-cleanliness-drive-09.webp" alt="Raha College NSS campus cleanliness drive after view" loading="eager" decoding="async">
+        <span class="ba-tag before">BEFORE</span><span class="ba-tag after">AFTER</span>
+        <div class="ba-divider" id="standaloneDivider"></div>
+        <input id="standaloneCompare" type="range" min="0" max="100" value="50" aria-label="Move to compare before and after photographs">
+      </div>
+      <div class="ba-copy"><h3>Community work in action</h3><p>Use the slider to reveal the two camp photographs. Drag on desktop or swipe across the image on your phone.</p></div>
+    </div>
+  </div>
+</section>
+<script id="standalone-before-after-controller">
+(function(){
+  var slider=document.getElementById('standaloneCompare');
+  var after=document.getElementById('standaloneAfter');
+  var divider=document.getElementById('standaloneDivider');
+  if(!slider||!after||!divider)return;
+  function update(){var v=Number(slider.value);after.style.clipPath='inset(0 0 0 '+v+'%)';divider.style.left=v+'%';}
+  slider.addEventListener('input',update,{passive:true});update();
+})();
+</script>
+
 <section id="about-nss"><div><h1>Raha College NSS</h1><p>You have reached the end of the standalone 3D campus animation. Edit this section or remove it if you want the animation to loop without a destination.</p></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script id="nss-three-core-fallback">if(!window.THREE){document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');}</script>
@@ -550,6 +613,8 @@ try{
 var vis=true,last=0,lastDraw=0,nfc=0,acc=0,tuned=false,rafActive=false;
 function startFrame(){if(!rafActive&&vis&&!document.hidden){rafActive=true;requestAnimationFrame(fr)}}
 new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)startFrame()},{rootMargin:'100px'}).observe(sec);
+// Re-arm rendering on every native scroll event. This keeps the camera progress in sync on mobile browsers where observer callbacks may be throttled.
+addEventListener('scroll',function(){if(sec.getBoundingClientRect().bottom>0&&sec.getBoundingClientRect().top<innerHeight){vis=true;startFrame()}},{passive:true});
 document.addEventListener('visibilitychange',function(){if(document.hidden){rafActive=false;last=0}else startFrame()},{passive:true});
 S.traverse(function(o){if(o.isInstancedMesh)o.frustumCulled=false});
 function fr(ts){if(!vis||document.hidden){last=0;lastDraw=0;rafActive=false;return}if(LOW&&ts-lastDraw<32){requestAnimationFrame(fr);return}lastDraw=ts;var dt=Math.min(.1,(ts-last)/1000||.016);last=ts;
