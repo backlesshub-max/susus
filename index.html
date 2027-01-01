@@ -4046,6 +4046,8 @@ try{
 var vis=true,last=0,lastDraw=0,nfc=0,acc=0,tuned=false,rafActive=false;
 function startFrame(){if(!rafActive&&vis&&!document.hidden){rafActive=true;requestAnimationFrame(fr)}}
 new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)startFrame()},{rootMargin:'100px'}).observe(sec);
+// Mobile scroll recovery: restart the render loop while the sticky 3D stage is on screen.
+addEventListener('scroll',function(){var box=sec.getBoundingClientRect();if(box.bottom>0&&box.top<innerHeight){vis=true;startFrame()}},{passive:true});
 document.addEventListener('visibilitychange',function(){if(document.hidden){rafActive=false;last=0}else startFrame()},{passive:true});
 S.traverse(function(o){if(o.isInstancedMesh)o.frustumCulled=false});
 function fr(ts){if(!vis||document.hidden){last=0;lastDraw=0;rafActive=false;return}if(LOW&&ts-lastDraw<32){requestAnimationFrame(fr);return}lastDraw=ts;var dt=Math.min(.1,(ts-last)/1000||.016);last=ts;
@@ -5809,7 +5811,50 @@ body.nss-gate-open{overflow:hidden}
 #homeView #before-after .before-after .slider{z-index:10!important;opacity:1!important}
 #homeView #before-after .before-after .divider,
 #homeView #before-after .before-after .badge{z-index:11!important}
+
+/* Mobile repair: keep the 3D chapter scroll-driven and preserve sticky positioning. */
+#journey3d{overflow:visible!important;position:relative!important}
+#journey3d .stk{position:sticky!important;top:0!important}
+#before-after .before-after.reveal,
+#before-after .before-after.reveal.visible{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
+#before-after .before-after{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#before-after .before-after img,
+#before-after .before-after img.before,
+#before-after .before-after img.after{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important;backface-visibility:visible!important}
+#before-after .before-after img.before{z-index:1!important;clip-path:none!important}
+#before-after .before-after img.after{z-index:2!important}
+#before-after .before-after .divider{z-index:4!important}
+#before-after .before-after .badge{z-index:5!important}
+#before-after .before-after .slider{z-index:8!important;opacity:1!important;touch-action:pan-y!important}
 </style>
+
+<script id="nss-before-after-mobile-repair">
+(function(){
+  var box=document.querySelector('#before-after .before-after');
+  if(!box)return;
+  box.classList.add('visible');
+  var images=box.querySelectorAll('img');
+  images.forEach(function(img){
+    img.loading='eager';
+    img.fetchPriority='high';
+    img.addEventListener('error',function(){
+      if(img.dataset.nssFallback)return;
+      img.dataset.nssFallback='1';
+      var name=img.id==='afterImg'?'raha-college-nss-campus-cleanliness-drive-09.webp':'raha-college-nss-campus-cleanliness-drive-01.webp';
+      img.src='https://raw.githubusercontent.com/backlesshub-max/susus/main/assets/images/'+name;
+    },{once:true});
+  });
+  var slider=document.getElementById('compareSlider');
+  var after=document.getElementById('afterImg');
+  var divider=document.getElementById('divider');
+  if(slider&&after&&divider){
+    function sync(){var v=Number(slider.value);after.style.clipPath='inset(0 0 0 '+v+'%)';divider.style.left=v+'%';}
+    slider.addEventListener('input',sync,{passive:true});
+    sync();
+  }
+})();
+</script>
+
 <script src="/assets/js/image-cache.js"></script>
 </body>
 </html>
