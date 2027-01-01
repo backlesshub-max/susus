@@ -3723,7 +3723,7 @@ try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!MOB,powerPreference:'high-pe
 sec.style.display='block';
 R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
 const S=new THREE.Scene();const SK=document.createElement('canvas');SK.width=2;SK.height=256;const SKC=SK.getContext('2d');S.background=new THREE.CanvasTexture(SK);function paintSky(a,b,c){const g=SKC.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(.6,b);g.addColorStop(1,c);SKC.fillStyle=g;SKC.fillRect(0,0,2,256);S.background.needsUpdate=true}paintSky('#4f8fd6','#a9d3ee','#e8f1ef');S.fog=new THREE.FogExp2(0xcfe2ec,.00215);
-const cam=new THREE.PerspectiveCamera(50,1,.5,600);
+const cam=new THREE.PerspectiveCamera(50,1,.5,1800); // Keep the 590-unit atmospheric sky dome fully inside the camera far plane throughout the flight path.
 const hemi=new THREE.HemisphereLight(0xe8f6ff,0x3c6b3a,.85);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1d0,1.1);sun.position.set(-50,90,60);sun.castShadow=true;
 const sz=MOB?1024:2048;sun.shadow.mapSize.set(sz,sz);Object.assign(sun.shadow.camera,{left:-85,right:85,top:65,bottom:-65,near:10,far:280});sun.shadow.bias=-.0004;S.add(sun);
