@@ -3705,6 +3705,13 @@ document.addEventListener('click',function(e){
 },true);
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script id="nss-3d-journey">(function(){
 var root=document.documentElement,sec=document.getElementById('journey3d');
 function ready3D(){window.__nss3dReady=true;try{window.dispatchEvent(new Event('nss3d-ready'))}catch(e){}}
@@ -3721,7 +3728,7 @@ const hemi=new THREE.HemisphereLight(0xe8f6ff,0x3c6b3a,.85);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1d0,1.1);sun.position.set(-50,90,60);sun.castShadow=true;
 const sz=MOB?1024:2048;sun.shadow.mapSize.set(sz,sz);Object.assign(sun.shadow.camera,{left:-85,right:85,top:65,bottom:-65,near:10,far:280});sun.shadow.bias=-.0004;S.add(sun);
 let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
-const M=c=>new THREE.MeshLambertMaterial({color:c});
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.86,metalness:.025});
 // map pixel -> world (the drawn map is 1480x650 px)
 const X=x=>(x-740)/14,Z=y=>(y-325)/13,W=(x,y,h=0)=>new THREE.Vector3(X(x),h,Z(y));
 function plane(x,z,w,d,c,y,mat){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat||M(c));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;S.add(m);return m}
@@ -3997,6 +4004,76 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
  bar(.6,.09,2.2,0,.62,0);bar(.08,.55,2.2,-.3,1,0);[-1,1].forEach(o=>{bar(.6,.07,.08,0,.92,o*1.06);[-1,1].forEach(q=>bar(.08,.62,.08,q*.22,.31,o*.95,pd))});
  b.position.set(tx,0,tz+4.4);b.rotation.y=Math.PI/2;S.add(b);
 }
+
+// ===== CINEMATIC 3D WORLD UPGRADE (isolated to the scrollable journey) =====
+(function buildCinematicWorld(){
+  // Convert legacy scene materials to energy-conserving PBR while retaining authored maps.
+  const roughCanvas=document.createElement('canvas');roughCanvas.width=roughCanvas.height=128;
+  const rc=roughCanvas.getContext('2d');rc.fillStyle='#bdbdbd';rc.fillRect(0,0,128,128);
+  for(let i=0;i<1800;i++){const v=105+Math.random()*110;rc.fillStyle='rgb('+v+','+v+','+v+')';rc.fillRect(Math.random()*128,Math.random()*128,1.2,1.2)}
+  const roughTex=new THREE.CanvasTexture(roughCanvas);roughTex.wrapS=roughTex.wrapT=THREE.RepeatWrapping;roughTex.repeat.set(3,3);roughTex.anisotropy=4;
+  const normalCanvas=document.createElement('canvas');normalCanvas.width=normalCanvas.height=128;
+  const nc=normalCanvas.getContext('2d');nc.fillStyle='rgb(128,128,255)';nc.fillRect(0,0,128,128);
+  for(let i=0;i<900;i++){const x=Math.random()*128,y=Math.random()*128;nc.fillStyle='rgba(128,128,255,.22)';nc.fillRect(x,y,2+Math.random()*3,2+Math.random()*3)}
+  const normalTex=new THREE.CanvasTexture(normalCanvas);normalTex.wrapS=normalTex.wrapT=THREE.RepeatWrapping;normalTex.repeat.set(2,2);normalTex.anisotropy=4;
+  S.traverse(o=>{
+    if(!o.isMesh||!o.material)return;
+    const convert=m=>{
+      if(m.isMeshStandardMaterial)return m;
+      if(!(m.isMeshLambertMaterial||m.isMeshPhongMaterial))return m;
+      const n=new THREE.MeshStandardMaterial({
+        color:m.color?m.color.clone():new THREE.Color(0xffffff),map:m.map||null,
+        emissive:m.emissive?m.emissive.clone():new THREE.Color(0x000000),
+        emissiveMap:m.emissiveMap||null,transparent:!!m.transparent,opacity:m.opacity===undefined?1:m.opacity,
+        side:m.side,alphaMap:m.alphaMap||null,alphaTest:m.alphaTest||0,
+        roughness:m.isMeshPhongMaterial?.72:.9,metalness:m.isMeshPhongMaterial?.16:.035
+      });
+      if(n.map){n.map.anisotropy=8;n.map.colorSpace=THREE.SRGBColorSpace||THREE.sRGBEncoding}
+      if(m.map&&o.geometry&&o.geometry.type!=='PlaneGeometry'){n.roughnessMap=roughTex;n.normalMap=normalTex;n.normalScale.set(.16,.16)}
+      n.needsUpdate=true;return n;
+    };
+    o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);
+  });
+  // Fine geometry: roof standing seams, parapet caps and ground-edge kerbs.
+  const seamMat=new THREE.MeshStandardMaterial({color:0x9da8b1,metalness:.72,roughness:.34});
+  S.traverse(o=>{
+    if(!o.isMesh||!o.geometry||o.geometry.type!=='BoxGeometry'||!o.userData.key)return;
+    const b=new THREE.Box3().setFromObject(o),sz=b.getSize(new THREE.Vector3());
+    if(sz.y>5&&sz.x>5&&sz.z>3){
+      const edge=new THREE.Mesh(new THREE.BoxGeometry(sz.x+.12,.075,.09),seamMat);
+      edge.position.set((b.min.x+b.max.x)/2,b.max.y+.035,b.min.z+.08);edge.castShadow=true;S.add(edge);
+    }
+  });
+  // Planar mirror pools: restrained, shallow reflective surfaces in existing landscaped areas.
+  if(THREE.Reflector){
+    [[X(360),Z(260),13,4],[X(835),Z(455),11,3]].forEach(q=>{
+      const mirror=new THREE.Reflector(new THREE.PlaneGeometry(q[2],q[3]),{
+        clipBias:.002,textureWidth:Math.min(1024,innerWidth*(devicePixelRatio||1)),
+        textureHeight:Math.min(1024,innerHeight*(devicePixelRatio||1)),color:0x9aa9a7
+      });
+      mirror.rotation.x=-Math.PI/2;mirror.position.set(q[0],.105,q[1]);mirror.material.transparent=true;mirror.material.opacity=.68;S.add(mirror);
+    });
+  }
+  // Layered volumetric-style haze sheets and soft procedural cloud banks.
+  const hazeMat=new THREE.SpriteMaterial({color:0xd9e9f1,transparent:true,opacity:.095,depthWrite:false,fog:false});
+  for(let i=0;i<9;i++){
+    const haze=new THREE.Sprite(hazeMat.clone());haze.scale.set(180+i*18,24+i*4,1);
+    haze.position.set(-155+i*39,19+i*3,-95-i*22);S.add(haze);
+  }
+  const cloudTex=(()=>{
+    const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d);
+    const g=x.createRadialGradient(128,128,8,128,128,124);g.addColorStop(0,'rgba(255,255,255,.64)');g.addColorStop(.42,'rgba(255,255,255,.34)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
+    return new THREE.CanvasTexture(c);
+  })();
+  const cloudGroup=new THREE.Group();
+  for(let i=0;i<(MOB?12:24);i++){
+    const mat=new THREE.SpriteMaterial({map:cloudTex,color:0xffffff,transparent:true,opacity:.38+Math.random()*.18,depthWrite:false,fog:false});
+    const cloud=new THREE.Sprite(mat);cloud.scale.set(34+Math.random()*48,12+Math.random()*16,1);
+    cloud.position.set(-210+Math.random()*420,76+Math.random()*34,-210+Math.random()*390);cloud.userData.drift=.25+Math.random()*.45;cloudGroup.add(cloud);
+  }
+  S.add(cloudGroup);window.__nssCinematicClouds=cloudGroup;
+})();
+
 // ---- camera path: follows the real road, Main Gate -> loop -> Girls/Canteen/Auditorium -> Football
 const TOUR=new THREE.CatmullRomCurve3([[127,-700],[127,-300],[127,-40],[120,78],[105,190],[115,260],[180,290],[300,300],[400,275],[470,245],[550,215],[650,205],[780,205],[900,210],[925,240],[915,300],[918,400],[925,488],[800,490],[680,491],[590,490],[562,440],[556,370],[558,310],
  [578,300],[584,360],[590,440],[610,505],[700,508],[800,508],[925,506],[1100,505],[1300,500],[1440,498]].map(q=>W(q[0],q[1])),false,'centripetal');
@@ -4030,6 +4107,11 @@ if(apb)apb.onclick=function(){if(auto){setAuto(false);return}var r=sec.getBoundi
 if(skp)skp.onclick=function(){setAuto(false);var t=document.getElementById('about-nss');if(t)t.scrollIntoView({behavior:'instant',block:'start'})};
 ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(!auto)return;if(e.target&&e.target.closest&&e.target.closest('.jt'))return;setAuto(false)},{passive:true})});
 function rs(){var w=stk.clientWidth||innerWidth,h=stk.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?65:50;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const composer=new THREE.EffectComposer(R);
+composer.addPass(new THREE.RenderPass(S,cam));
+const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(stk.clientWidth||innerWidth,stk.clientHeight||innerHeight),MOB?.42:.72,.65,.82);
+composer.addPass(bloom);
+
 var vis=true,last=0,nfc=0,acc=0,tuned=false;
 new IntersectionObserver(function(e){vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
 S.traverse(function(o){if(o.isInstancedMesh)o.frustumCulled=false});
@@ -4039,11 +4121,13 @@ function fr(ts){requestAnimationFrame(fr);var dt=Math.min(.1,(ts-last)/1000||.01
  target=m>0?cl01(-r.top/m):0;cur+=(target-cur)*(RM?1:.2);
  var tt=ts*.001,p=Math.min(.9999,cur);
  birdsUpdate(tt);
+ if(window.__nssCinematicClouds){window.__nssCinematicClouds.children.forEach(c=>{c.position.x+=dt*c.userData.drift;if(c.position.x>245)c.position.x=-245})}
+
  {const go=1-ss((Math.hypot(cam.position.x-REG.g1.pos.x,cam.position.z-REG.g1.pos.z)-8)/16);(window.GL||[]).forEach(g=>{g.rotation.y+=(g.userData.s*go*1.75-g.rotation.y)*(RM?1:.12)})}
  sun.color.setRGB(1,.96-.3*cur*cur,.84-.45*cur*cur);sun.position.set(-60+110*cur,95-35*cur,60);
  var f=frame(cur);cam.position.lerp(f.P,RM?1:.5);tmpL.lerp(f.L,RM?1:.12);if(!RM)cam.position.y+=Math.sin(tt*.9)*.12;cam.lookAt(tmpL);
  cam.fov=(cam.aspect<1?65:50)+(RM?0:Math.min(Math.abs(target-cur)*400,7));cam.updateProjectionMatrix();
- R.render(S,cam);
+ composer.render();
  if(!tuned){acc+=dt;nfc++;if(nfc==3){ready3D();if(jld){jld.style.opacity=0;setTimeout(function(){jld.remove()},900)}}if(nfc==150){tuned=true;if(acc/fc>.027){R.setPixelRatio(1);rs();sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}}
  var q=p*N,ix=Math.min(N-1,Math.floor(q)),l=q-ix;
  els.forEach(function(e,j){if(j!==ix){e.style.opacity=0;e.style.pointerEvents='none';return}var o=Math.min(1,l/.2,(1-l)/.2);if(j===0&&l<.2)o=1;if(j===N-1&&l>.8)o=1;o=Math.max(0,o);e.style.opacity=o;e.style.pointerEvents=o>.5?'auto':'none';e.style.transform='translateY('+(1-o)*22+'px)'});
