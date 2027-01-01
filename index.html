@@ -34,8 +34,7 @@ html.nss-locked .jskip{display:none!important}
 #nsk .nsk-s{margin:0;font-size:clamp(12px,3.2vw,14px);letter-spacing:.22em;text-transform:uppercase;color:rgba(244,239,230,.62)}
 #nsk .nsk-ring{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#d62828;border-right-color:#22c55e;border-bottom-color:#3b6ef6;animation:nskSpin .9s linear infinite;margin-top:6px}
 @keyframes nskSpin{to{transform:rotate(360deg)}}
-#nsk .nsk-bar{width:min(260px,64vw);height:3px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-#nsk .nsk-bar i{display:block;height:100%;width:100%;transform:scaleX(.04);transform-origin:left;background:linear-gradient(90deg,#d62828,#22c55e,#3b6ef6);transition:transform .45s ease-out}
+#nsk .nsk-percent{min-width:54px;margin:2px 0 0;font-size:15px;font-weight:800;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#f4efe6;text-shadow:0 0 18px rgba(59,110,246,.35)}
 #nsk .nsk-hint{min-height:16px;margin:0;font-size:12px;color:rgba(244,239,230,.55);opacity:0;transition:opacity .4s}
 #nsk .nsk-hint.on{opacity:1}
 #nsk .nsk-hero{width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(16px,3vw,36px);align-items:center}
@@ -60,7 +59,6 @@ html.nss-locked .jskip{display:none!important}
 @media(prefers-reduced-motion:reduce){
  #nsk,#nsk *,#nsk *::after{animation:none!important}
  #nsk{transition:opacity .2s linear,visibility 0s linear .2s}
- #nsk .nsk-bar i{transition:none}
  #nsk .nsk-ring{border-color:rgba(255,255,255,.12);border-top-color:#d62828}
  #nsk{animation:nskFailsafe 1s linear 90s forwards!important}
 }
@@ -2397,7 +2395,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
       <h1 class="nsk-t" style="font-weight:800">NSS RAHA COLLEGE</h1>
       <p class="nsk-s">Not Me But You</p>
       <div class="nsk-ring" aria-hidden="true"></div>
-      <div class="nsk-bar" aria-hidden="true"><i id="nskBar"></i></div>
+      <p class="nsk-percent" id="nskPercent" aria-live="off">4%</p>
       <p class="nsk-hint" id="nskHint">Slow connection detected — still loading…</p>
     </div>
     <div class="nsk-hero" aria-hidden="true">
@@ -2411,9 +2409,10 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
 <script id="nsk-js">
 (function(){
   var doc=document,L=doc.getElementById('nsk');if(!L)return;
-  var bar=doc.getElementById('nskBar'),hint=doc.getElementById('nskHint'),done=false,p=.04,t0=Date.now(),tm=[];
+  var percent=doc.getElementById('nskPercent'),hint=doc.getElementById('nskHint'),done=false,p=.04,t0=Date.now(),tm=[];
+  if(percent)percent.textContent=Math.round(p*100)+'%';
   try{var c=navigator.connection||{};if(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))L.className+=' nsk-lite';}catch(e){}
-  function prog(n){if(n>p){p=n;bar.style.transform='scaleX('+p+')';}}
+  function prog(n){if(n>p){p=n;if(percent)percent.textContent=Math.round(p*100)+'%';}}
   /* 1. logo: reuse the site's own logo image (no duplicate data in the loader) */
   var lg=doc.getElementById('nskLogo'),lgTry=0;
   function logo(){var el=doc.querySelector('.nav .logo');
