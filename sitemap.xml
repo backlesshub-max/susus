@@ -7,9 +7,9 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-campus-cleanliness-drive-01.webp</image:loc>
-      <image:caption>Raha College NSS volunteers taking part in a campus cleanliness drive at Raha College, Nagaon, Assam.</image:caption>
-      <image:title>Campus Cleanliness Drive by Raha College NSS Volunteers | Raha College NSS, Nagaon, Assam</image:title>
+      <image:loc>https://i.ibb.co/gbpyKcR8/file-00000000a16c9208a50d909b63d540ee.png</image:loc>
+      <image:caption>Before photograph from the Raha College NSS campus cleanliness drive, supplied for the interactive Before and After comparison.</image:caption>
+      <image:title>Before: Raha College NSS Campus Cleanliness Drive | Raha College NSS, Nagaon, Assam</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-community-outreach-group-03.webp</image:loc>
@@ -42,9 +42,9 @@
       <image:title>NSS Volunteers in a Cleanliness Drive | Raha College NSS, Nagaon, Assam</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-campus-cleanliness-drive-09.webp</image:loc>
-      <image:caption>A campus cleanliness activity organised by the National Service Scheme unit of Raha College, Nagaon.</image:caption>
-      <image:title>Raha College Campus Cleanliness Activity | Raha College NSS, Nagaon, Assam</image:title>
+      <image:loc>https://i.ibb.co/p6g0jy0M/file-00000000dd1c92118255c727e6d7ba35.png</image:loc>
+      <image:caption>After photograph from the Raha College NSS campus cleanliness drive, supplied for the interactive Before and After comparison.</image:caption>
+      <image:title>After: Raha College NSS Campus Cleanliness Drive | Raha College NSS, Nagaon, Assam</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-campus-cleanliness-drive-10.webp</image:loc>
@@ -185,6 +185,22 @@
       <image:loc>https://rahacollegenss.in/assets/images/gallery-campus-cleaning-activity.webp</image:loc>
       <image:caption>Raha College NSS volunteers working together to clean and improve the college surroundings.</image:caption>
       <image:title>Raha College NSS Campus Cleaning Activity | Nagaon, Assam</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rahacollegenss.in/3d-animation/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://i.ibb.co/gbpyKcR8/file-00000000a16c9208a50d909b63d540ee.png</image:loc>
+      <image:caption>Before photograph in the Raha College NSS campus cleanliness drive comparison.</image:caption>
+      <image:title>Before: Raha College NSS Campus Cleanliness Drive</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ibb.co/p6g0jy0M/file-00000000dd1c92118255c727e6d7ba35.png</image:loc>
+      <image:caption>After photograph in the Raha College NSS campus cleanliness drive comparison.</image:caption>
+      <image:title>After: Raha College NSS Campus Cleanliness Drive</image:title>
     </image:image>
   </url>
 </urlset>
