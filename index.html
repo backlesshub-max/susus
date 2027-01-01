@@ -4068,16 +4068,8 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
       edge.position.set((b.min.x+b.max.x)/2,b.max.y+.035,b.min.z+.08);edge.castShadow=true;S.add(edge);
     }
   });
-  // Planar mirror pools: restrained, shallow reflective surfaces in existing landscaped areas.
-  if(THREE.Reflector){
-    [[X(360),Z(260),13,4],[X(835),Z(455),11,3]].forEach(q=>{
-      const mirror=new THREE.Reflector(new THREE.PlaneGeometry(q[2],q[3]),{
-        clipBias:.002,textureWidth:Math.min(1024,innerWidth*(devicePixelRatio||1)),
-        textureHeight:Math.min(1024,innerHeight*(devicePixelRatio||1)),color:0x9aa9a7
-      });
-      mirror.rotation.x=-Math.PI/2;mirror.position.set(q[0],.105,q[1]);mirror.material.transparent=true;mirror.material.opacity=.68;S.add(mirror);
-    });
-  }
+  // Keep the campus roads and paths dry. No mirror-pool planes are placed on the ground.
+  // Reflective PBR response remains available on architectural materials and glazing.
   // True ray-marched volumetric cloud box. Density is sampled in 3D and integrated along view rays.
   const cloudVolumeMat=new THREE.ShaderMaterial({
     transparent:true,depthWrite:false,side:THREE.BackSide,
