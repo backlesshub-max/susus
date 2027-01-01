@@ -2323,20 +2323,18 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
   function fail(img){clearImageRing(img);img.classList.remove('nsk-pending');img.classList.add('nsk-fail');}
   function scan(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')track(n);else if(n.querySelectorAll){var a=n.querySelectorAll('img');for(var i=0;i<a.length;i++)track(a[i]);}}
   try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++)scan(ms[i].addedNodes[j]);}).observe(doc.documentElement,{childList:true,subtree:true});}catch(e){}
-  /* 3. page-level readiness: everything before the three.js tag is parsed and its inline scripts have run */
-  function parsed(){return doc.readyState!=='loading'||!!doc.querySelector('script[src*="three.min.js"]');}
-  function ready3d(){return window.__nss3dReady===true;}
-  function stage(t){if(hint.textContent!==t){hint.textContent=t;hint.classList.add('on');}}
-  function critical(){ /* images visible in the first screen */
+  /* Page readiness is independent of the removed 3D animation and its libraries. */
+  function critical(){
     var a=doc.images,h=innerHeight;
     for(var i=0;i<a.length;i++){var im=a[i];if(L.contains(im)||im.loading==='lazy')continue;
       var r=im.getBoundingClientRect();if(r.bottom>0&&r.top<h&&r.width>0&&!im.complete)return false;}
-    return true;}
+    return true;
+  }
   function finish(){
     if(done)return;done=true;prog(1);tm.forEach(clearTimeout);clearInterval(iv);
     requestAnimationFrame(function(){requestAnimationFrame(function(){
       L.classList.add('nsk-hide');
-      var rm=function(){if(L.parentNode)L.parentNode.removeChild(L);doc.documentElement.className=doc.documentElement.className.replace(/\bnsk-on\b/,'').trim();};
+      var rm=function(){if(L.parentNode)L.parentNode.removeChild(L);doc.documentElement.className=doc.documentElement.className.replace(/\\bnsk-on\\b/,'').trim();};
       L.addEventListener('transitionend',function(e){if(e.target===L&&e.propertyName==='opacity')rm();});
       setTimeout(rm,1000);
     });});
@@ -2346,15 +2344,12 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
     var el=(Date.now()-t0)/1000;
     if(doc.querySelector('.nav'))prog(.25);
     if(doc.getElementById('footer'))prog(.6);
-    if(ready3d()){prog(.97);if(critical()||el>3.5)setTimeout(finish,150);}
-    else if(parsed()){prog(.85);stage('Building the 3D world…');prog(p+(.97-p)*.02);}
-    else prog(p+(.55-p)*.03); /* gentle creep while the document streams in */
+    if(doc.readyState!=='loading'){prog(.97);if(critical()||el>3.5)setTimeout(finish,150);}
+    else prog(p+(.55-p)*.03);
   },150);
-  tm.push(setTimeout(function(){if(!parsed()){hint.textContent='Slow connection detected — still loading…';hint.classList.add('on');}},8000));
-  window.addEventListener('nss3d-ready',function(){prog(.97);});
-  tm.push(setTimeout(function(){ /* hard cap: if the 3D scene never reports ready, open the site instead of trapping the visitor */
-    if(!ready3d())doc.documentElement.classList.remove('nss-locked');finish();},75000));
-  doc.addEventListener('DOMContentLoaded',function(){prog(.85);});
+  tm.push(setTimeout(function(){if(doc.readyState==='loading'){hint.textContent='Slow connection detected — still loading…';hint.classList.add('on');}},8000));
+  tm.push(setTimeout(finish,15000));
+  doc.addEventListener('DOMContentLoaded',function(){prog(.97);});
 })();
 </script>
 <div class="progress" id="progress"></div>
