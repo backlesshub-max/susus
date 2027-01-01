@@ -4186,7 +4186,7 @@ function fr(ts){requestAnimationFrame(fr);var dt=Math.min(.1,(ts-last)/1000||.01
  birdsUpdate(tt);
  if(window.__nssCinematicClouds){window.__nssCinematicClouds.children.forEach(c=>{c.position.x+=dt*c.userData.drift;if(c.position.x>245)c.position.x=-245})}if(window.__nssVolumetricCloudMaterial)window.__nssVolumetricCloudMaterial.uniforms.uTime.value=tt;if(window.__nssGroundMistMaterial)window.__nssGroundMistMaterial.uniforms.uTime.value=tt;
 
- {const go=1-ss((Math.hypot(cam.position.x-REG.g1.pos.x,cam.position.z-REG.g1.pos.z)-8)/16);(window.GL||[]).forEach(g=>{g.rotation.y+=(g.userData.s*go*1.75-g.rotation.y)*(RM?1:.12)})}
+ {const gateDistance=Math.hypot(cam.position.x-REG.g1.pos.x,cam.position.z-REG.g1.pos.z),go=1-ss(cl01((gateDistance-12)/48));(window.GL||[]).forEach(g=>{g.rotation.y+=(g.userData.s*go*1.95-g.rotation.y)*(RM?1:.16)})}
  sun.color.setRGB(1,.96-.3*cur*cur,.84-.45*cur*cur);sun.position.set(-60+110*cur,95-35*cur,60);
  var f=frame(cur);cam.position.lerp(f.P,RM?1:.5);tmpL.lerp(f.L,RM?1:.12);if(!RM)cam.position.y+=Math.sin(tt*.9)*.12;cam.lookAt(tmpL);
  cam.fov=(cam.aspect<1?65:50)+(RM?0:Math.min(Math.abs(target-cur)*400,7));cam.updateProjectionMatrix();
