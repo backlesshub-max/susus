@@ -68,6 +68,10 @@ img.nsk-ok{animation:nskFade .5s ease both}
 @keyframes nskFade{from{opacity:0}to{opacity:1}}
 img.nsk-fail{background:#e8eef9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%238a97b1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='12' width='48' height='40' rx='6'/%3E%3Ccircle cx='24' cy='28' r='5'/%3E%3Cpath d='M8 46l14-12 10 8 8-6 16 12'/%3E%3C/svg%3E") center/min(64px,40%) no-repeat;color:transparent;font-size:0}
 @media(prefers-reduced-motion:reduce){img.nsk-pending,img.nsk-ok{animation:none}}
+.nss-image-loader{position:absolute;z-index:12;display:grid;place-items:center;pointer-events:none;background:rgba(244,241,238,.28);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.nss-image-loader::before{content:"";width:30px;height:30px;border:3px solid rgba(16,39,107,.18);border-top-color:#10276b;border-right-color:#588dd2;border-radius:50%;animation:nssImageRingSpin .75s linear infinite;box-shadow:0 2px 12px rgba(16,39,107,.14)}
+@keyframes nssImageRingSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.nss-image-loader::before{animation:none;border-top-color:#10276b}}
 </style>
 <noscript><style>#nsk{display:none!important}html.nsk-on{background:initial}</style></noscript>
 
@@ -2284,15 +2288,35 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
     if(++lgTry<60&&!done)setTimeout(logo,150);}
   logo();
   /* 2. per-image skeleton states (separate from the page-level state) */
+  function placeImageRing(img){
+    var parent=img.parentElement;if(!parent)return;
+    if(getComputedStyle(parent).position==='static')parent.style.position='relative';
+    var ring=doc.createElement('span');ring.className='nss-image-loader';ring.setAttribute('aria-hidden','true');
+    parent.appendChild(ring);img._nskRing=ring;
+    function place(){
+      if(!img.isConnected||!ring.isConnected)return;
+      ring.style.left=img.offsetLeft+'px';ring.style.top=img.offsetTop+'px';
+      ring.style.width=img.offsetWidth+'px';ring.style.height=img.offsetHeight+'px';
+      ring.style.borderRadius=getComputedStyle(img).borderRadius||'0';
+    }
+    place();
+    if(window.ResizeObserver){var ro=new ResizeObserver(place);ro.observe(img);img._nskRingObserver=ro;}
+    window.addEventListener('resize',place,{passive:true});
+  }
+  function clearImageRing(img){
+    if(img._nskRingObserver){img._nskRingObserver.disconnect();img._nskRingObserver=null;}
+    if(img._nskRing&&img._nskRing.parentNode)img._nskRing.parentNode.removeChild(img._nskRing);
+    img._nskRing=null;
+  }
   function track(img){
     if(img._nsk||L.contains(img))return;img._nsk=1;
     if(img.complete&&img.naturalWidth>0)return;
     if(img.complete&&img.naturalWidth===0&&img.getAttribute('src')){return fail(img);}
-    img.classList.add('nsk-pending');
-    img.addEventListener('load',function(){img.classList.remove('nsk-pending');img.classList.add('nsk-ok');},{once:true});
+    img.classList.add('nsk-pending');placeImageRing(img);
+    img.addEventListener('load',function(){clearImageRing(img);img.classList.remove('nsk-pending');img.classList.add('nsk-ok');},{once:true});
     img.addEventListener('error',function(){fail(img);},{once:true});
   }
-  function fail(img){img.classList.remove('nsk-pending');img.classList.add('nsk-fail');}
+  function fail(img){clearImageRing(img);img.classList.remove('nsk-pending');img.classList.add('nsk-fail');}
   function scan(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')track(n);else if(n.querySelectorAll){var a=n.querySelectorAll('img');for(var i=0;i<a.length;i++)track(a[i]);}}
   try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++)scan(ms[i].addedNodes[j]);}).observe(doc.documentElement,{childList:true,subtree:true});}catch(e){}
   /* 3. page-level readiness: everything before the three.js tag is parsed and its inline scripts have run */
@@ -5782,5 +5806,6 @@ body.nss-gate-open{overflow:hidden}
 #homeView #before-after .before-after .divider,
 #homeView #before-after .before-after .badge{z-index:11!important}
 </style>
+<script src="/assets/js/image-cache.js"></script>
 </body>
 </html>
