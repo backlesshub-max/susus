@@ -5575,5 +5575,88 @@ body.nss-gate-open{overflow:hidden}
 #homeView > section:not(#home):not(#journey3d) .join,
 #homeView > section:not(#home):not(#journey3d) .blog-article{color:#f4f1ee!important}
 </style>
+
+<style id="nss-college-layout-polish">
+/* Compact the Raha College feature: balanced image and content, no stretched empty panel. */
+#homeView #college .college-feature{
+  display:grid!important;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+  align-items:start!important;
+  gap:clamp(20px,2.4vw,34px)!important;
+}
+#homeView #college .college-img{
+  width:100%!important;
+  height:clamp(360px,42vw,510px)!important;
+  min-height:0!important;
+  aspect-ratio:4/5!important;
+  border-radius:26px!important;
+  overflow:hidden!important;
+  align-self:start!important;
+}
+#homeView #college .college-img img{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+}
+#homeView #college .college-copy{
+  min-height:0!important;
+  height:auto!important;
+  align-self:start!important;
+  padding:clamp(22px,2.5vw,32px)!important;
+  border-radius:26px!important;
+  background:linear-gradient(145deg,#588dd2 0%,#477fc5 100%)!important;
+  box-sizing:border-box!important;
+}
+#homeView #college .college-copy h3{
+  margin:0 0 14px!important;
+  font-size:clamp(27px,3vw,39px)!important;
+  line-height:1.12!important;
+  color:#10276b!important;
+}
+#homeView #college .college-copy p{
+  margin:0 0 13px!important;
+  color:#f4f1ee!important;
+  font-size:clamp(14px,1.15vw,16px)!important;
+  line-height:1.65!important;
+}
+#homeView #college .college-copy .stat-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:10px!important;
+  margin-top:20px!important;
+}
+#homeView #college .college-copy .stat{
+  min-width:0!important;
+  padding:14px 12px!important;
+  border-radius:18px!important;
+  background:rgba(16,39,107,.16)!important;
+  border:1px solid rgba(244,241,238,.34)!important;
+}
+#homeView #college .college-copy .stat b{
+  color:#f4f1ee!important;
+  font-size:clamp(20px,2vw,25px)!important;
+}
+#homeView #college .college-copy .stat span{
+  color:#f4f1ee!important;
+  line-height:1.35!important;
+}
+@media(max-width:760px){
+  #homeView #college .college-feature{
+    grid-template-columns:1fr!important;
+    gap:18px!important;
+  }
+  #homeView #college .college-img{
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:5/4!important;
+  }
+  #homeView #college .college-copy{padding:22px!important}
+  #homeView #college .college-copy .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:420px){
+  #homeView #college .college-copy .stat-grid{grid-template-columns:1fr!important}
+}
+</style>
+
 </body>
 </html>
