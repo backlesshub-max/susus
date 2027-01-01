@@ -5658,5 +5658,110 @@ body.nss-gate-open{overflow:hidden}
 }
 </style>
 
+<style id="nss-before-after-render-fix">
+/* Restore both camp photographs and keep the range input transparent above them. */
+#homeView #before-after .compare{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr)!important;
+  align-items:center!important;
+  gap:clamp(22px,3vw,36px)!important;
+}
+#homeView #before-after .before-after{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  aspect-ratio:4/3!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border:1px solid rgba(16,39,107,.32)!important;
+  border-radius:26px!important;
+  background:#10276b!important;
+}
+#homeView #before-after .before-after img{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  z-index:1!important;
+}
+#homeView #before-after .before-after img.after{
+  clip-path:inset(0 0 0 50%)!important;
+  z-index:2!important;
+}
+#homeView #before-after .before-after .slider{
+  position:absolute!important;
+  inset:0!important;
+  z-index:8!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  cursor:ew-resize!important;
+  touch-action:pan-y!important;
+}
+#homeView #before-after .before-after .slider::-webkit-slider-runnable-track{
+  height:100%!important;background:transparent!important;border:0!important;
+}
+#homeView #before-after .before-after .slider::-webkit-slider-thumb{
+  appearance:none!important;-webkit-appearance:none!important;
+  width:4px!important;height:100%!important;
+  border:0!important;border-radius:0!important;
+  background:#f4f1ee!important;
+  box-shadow:0 0 0 2px #10276b!important;
+}
+#homeView #before-after .before-after .slider::-moz-range-track{
+  height:100%!important;background:transparent!important;border:0!important;
+}
+#homeView #before-after .before-after .slider::-moz-range-thumb{
+  width:4px!important;height:100%!important;
+  border:0!important;border-radius:0!important;
+  background:#f4f1ee!important;
+}
+#homeView #before-after .before-after .divider{
+  position:absolute!important;z-index:5!important;
+  top:0!important;bottom:0!important;
+  width:3px!important;background:#f4f1ee!important;
+  box-shadow:0 0 0 1px rgba(16,39,107,.45)!important;
+  pointer-events:none!important;
+}
+#homeView #before-after .before-after .badge{
+  z-index:6!important;background:#10276b!important;color:#f4f1ee!important;
+}
+#homeView #before-after .info-card{
+  align-self:center!important;
+  min-width:0!important;
+  padding:clamp(22px,2.8vw,38px)!important;
+  border-radius:26px!important;
+  background:linear-gradient(145deg,#588dd2,#477fc5)!important;
+  border:1px solid rgba(244,241,238,.4)!important;
+  color:#f4f1ee!important;
+}
+#homeView #before-after .info-card .eyebrow,
+#homeView #before-after .info-card h3,
+#homeView #before-after .info-card p{color:#f4f1ee!important}
+@media(max-width:760px){
+  #homeView #before-after .compare{grid-template-columns:1fr!important;gap:18px!important}
+  #homeView #before-after .before-after{aspect-ratio:4/3!important}
+  #homeView #before-after .info-card{padding:22px!important}
+}
+</style>
 </body>
 </html>
