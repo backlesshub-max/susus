@@ -3499,7 +3499,7 @@ window.addEventListener('scroll',()=>{
     }, 950);
 
     /* A small, elegant burst from the clicked header button only. */
-    for(let i=0;i<9;i++){
+    for(let i=0;i<(LOW?4:9);i++){
       const particle = document.createElement('span');
       particle.className = 'nav-magic-particle';
       particle.textContent = magicSymbols[i % magicSymbols.length];
@@ -3553,15 +3553,15 @@ function ready3D(){if(window.__nss3dReady)return;clearTimeout(readyWatch);window
 function fallback3D(){ready3D();if(!sec)return;sec.classList.add('journey-fallback');var msg=sec.querySelector('.jl');if(msg){msg.innerHTML='The 3D campus preview is not available in this browser. The full NSS website is still ready below.<a href="#about-nss">Explore the NSS portal ↓</a>';msg.style.opacity='1'}}
 if(!sec){ready3D();return}
 if(!window.THREE){fallback3D();return}
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=innerWidth<800||/Mobi|Android/i.test(navigator.userAgent),cv=sec.querySelector('canvas'),stk=sec.querySelector('.stk');let R;
-try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!MOB,powerPreference:'high-performance'})}catch(e){fallback3D();return}
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=innerWidth<800||/Mobi|Android/i.test(navigator.userAgent),CON=(navigator.connection||navigator.mozConnection||navigator.webkitConnection),LOW=MOB&&((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(CON&&/slow-2g|2g|3g/.test(CON.effectiveType||''))),cv=sec.querySelector('canvas'),stk=sec.querySelector('.stk');let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!MOB,powerPreference:LOW?'low-power':'high-performance'})}catch(e){fallback3D();return}
 sec.style.display='block';
-R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+R.setPixelRatio(Math.min(devicePixelRatio||1,LOW?1:MOB?1.15:2));R.shadowMap.enabled=!LOW;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
 const S=new THREE.Scene();const SK=document.createElement('canvas');SK.width=2;SK.height=256;const SKC=SK.getContext('2d');S.background=new THREE.CanvasTexture(SK);function paintSky(a,b,c){const g=SKC.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(.6,b);g.addColorStop(1,c);SKC.fillStyle=g;SKC.fillRect(0,0,2,256);S.background.needsUpdate=true}paintSky('#4f8fd6','#a9d3ee','#e8f1ef');S.fog=new THREE.FogExp2(0xcfe2ec,.00215);
 const cam=new THREE.PerspectiveCamera(50,1,.15,1800); // Keep the 590-unit atmospheric sky dome fully inside the camera far plane throughout the flight path.
 const hemi=new THREE.HemisphereLight(0xe8f6ff,0x3c6b3a,.85);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1d0,1.1);sun.position.set(-50,90,60);sun.castShadow=true;
-const sz=MOB?1024:2048;sun.shadow.mapSize.set(sz,sz);Object.assign(sun.shadow.camera,{left:-85,right:85,top:65,bottom:-65,near:10,far:280});sun.shadow.bias=-.0004;S.add(sun);
+sun.castShadow=!LOW;const sz=LOW?512:MOB?1024:2048;sun.shadow.mapSize.set(sz,sz);Object.assign(sun.shadow.camera,{left:-85,right:85,top:65,bottom:-65,near:10,far:280});sun.shadow.bias=-.0004;S.add(sun);
  // Physically-inspired atmospheric sky: horizon Rayleigh tint and solar Mie halo.
  const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{uSunDir:{value:new THREE.Vector3(-.48,.72,.5).normalize()}},
  vertexShader:`varying vec3 vDir;void main(){vDir=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
@@ -3887,8 +3887,8 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
         side:m.side,alphaMap:m.alphaMap||null,alphaTest:m.alphaTest||0,
         roughness:m.isMeshPhongMaterial?.72:.9,metalness:m.isMeshPhongMaterial?.16:.035
       });
-      if(n.map){n.map.anisotropy=8;n.map.colorSpace=THREE.SRGBColorSpace||THREE.sRGBEncoding}
-      if(m.map&&o.geometry&&o.geometry.type!=='PlaneGeometry'){n.roughnessMap=roughTex;n.normalMap=normalTex;n.normalScale.set(.16,.16)}
+      if(n.map){n.map.anisotropy=LOW?2:4;n.map.colorSpace=THREE.SRGBColorSpace||THREE.sRGBEncoding}
+      if(!LOW&&m.map&&o.geometry&&o.geometry.type!=='PlaneGeometry'){n.roughnessMap=roughTex;n.normalMap=normalTex;n.normalScale.set(.16,.16)}
       n.needsUpdate=true;return n;
     };
     o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);
@@ -3920,8 +3920,8 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
         vec3 safeRd=sign(rd)*max(abs(rd),vec3(.0001));vec3 inv=1./safeRd;vec3 t0=(bmin-ro)*inv,t1=(bmax-ro)*inv;
         vec3 lo=min(t0,t1),hi=max(t0,t1);float tEnter=max(max(lo.x,lo.y),lo.z),tExit=min(min(hi.x,hi.y),hi.z);
         if(tExit<=max(tEnter,0.))discard;
-        float a=max(tEnter,0.),stepLen=(tExit-a)/52.;if(stepLen<.001)discard;float trans=1.;vec3 accum=vec3(0.);
-        for(int i=0;i<52;i++){float t=a+(float(i)+.5)*stepLen;vec3 p=ro+rd*t;float d=densityAt(p);float light=.55+.45*max(dot(normalize(uSunDir),vec3(.15,.8,.2)),0.);vec3 c=uCloudColor*light+vec3(.13,.16,.2)*pow(max(dot(rd,normalize(uSunDir)),0.),5.);float alpha=1.-exp(-d*stepLen);accum+=trans*alpha*c;trans*=1.-alpha;if(trans<.035)break;}
+        float a=max(tEnter,0.),stepLen=(tExit-a)/(LOW?12.:52.);if(stepLen<.001)discard;float trans=1.;vec3 accum=vec3(0.);
+        for(int i=0;i<(LOW?12:52);i++){float t=a+(float(i)+.5)*stepLen;vec3 p=ro+rd*t;float d=densityAt(p);float light=.55+.45*max(dot(normalize(uSunDir),vec3(.15,.8,.2)),0.);vec3 c=uCloudColor*light+vec3(.13,.16,.2)*pow(max(dot(rd,normalize(uSunDir)),0.),5.);float alpha=1.-exp(-d*stepLen);accum+=trans*alpha*c;trans*=1.-alpha;if(trans<.035)break;}
         float opacity=1.-trans;if(opacity<.012)discard;gl_FragColor=vec4(accum/max(opacity,.001),opacity*.82);
       }`
   });
@@ -3936,7 +3936,7 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
     fragmentShader:`varying vec3 vWorldPos;uniform float uTime;uniform vec3 uMistColor;
       float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
       float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
-      void main(){vec3 ro=cameraPosition,rd=normalize(vWorldPos-ro);vec3 mn=vec3(-190.,1.,-150.),mx=vec3(190.,27.,155.);vec3 inv=1./rd;vec3 t0=(mn-ro)*inv,t1=(mx-ro)*inv;vec3 lo=min(t0,t1),hi=max(t0,t1);float a=max(max(max(lo.x,lo.y),lo.z),0.),b=min(min(hi.x,hi.y),hi.z);if(b<=a)discard;float ds=(b-a)/36.;float tr=1.;vec3 sum=vec3(0.);for(int i=0;i<36;i++){vec3 p=ro+rd*(a+(float(i)+.5)*ds);float edge=smoothstep(1.,8.,p.y)* (1.-smoothstep(18.,27.,p.y));float d=max(0.,n3(p*.035+vec3(uTime*.006,0.,0.))-.37)*edge*.018;float al=1.-exp(-d*ds);sum+=tr*al*uMistColor;tr*=1.-al;if(tr<.05)break;}float op=1.-tr;if(op<.008)discard;gl_FragColor=vec4(sum/max(op,.001),op*.48);}`
+      void main(){vec3 ro=cameraPosition,rd=normalize(vWorldPos-ro);vec3 mn=vec3(-190.,1.,-150.),mx=vec3(190.,27.,155.);vec3 inv=1./rd;vec3 t0=(mn-ro)*inv,t1=(mx-ro)*inv;vec3 lo=min(t0,t1),hi=max(t0,t1);float a=max(max(max(lo.x,lo.y),lo.z),0.),b=min(min(hi.x,hi.y),hi.z);if(b<=a)discard;float ds=(b-a)/(LOW?8.:36.);float tr=1.;vec3 sum=vec3(0.);for(int i=0;i<(LOW?8:36);i++){vec3 p=ro+rd*(a+(float(i)+.5)*ds);float edge=smoothstep(1.,8.,p.y)* (1.-smoothstep(18.,27.,p.y));float d=max(0.,n3(p*.035+vec3(uTime*.006,0.,0.))-.37)*edge*.018;float al=1.-exp(-d*ds);sum+=tr*al*uMistColor;tr*=1.-al;if(tr<.05)break;}float op=1.-tr;if(op<.008)discard;gl_FragColor=vec4(sum/max(op,.001),op*.48);}`
   });
   const groundMist=new THREE.Mesh(new THREE.BoxGeometry(380,26,305),groundMistMat);
   groundMist.position.set(0,14,2);groundMist.renderOrder=2;S.add(groundMist);window.__nssGroundMistMaterial=groundMistMat;
@@ -3952,7 +3952,7 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
     return new THREE.CanvasTexture(c);
   })();
   const cloudGroup=new THREE.Group();
-  for(let i=0;i<(MOB?12:24);i++){
+  for(let i=0;i<(LOW?6:MOB?12:24);i++){
     const mat=new THREE.SpriteMaterial({map:cloudTex,color:0xffffff,transparent:true,opacity:.38+Math.random()*.18,depthWrite:false,fog:false});
     const cloud=new THREE.Sprite(mat);cloud.scale.set(34+Math.random()*48,12+Math.random()*16,1);
     cloud.position.set(-210+Math.random()*420,76+Math.random()*34,-210+Math.random()*390);cloud.userData.drift=.25+Math.random()*.45;cloudGroup.add(cloud);
@@ -3996,7 +3996,7 @@ function rs(){var w=stk.clientWidth||innerWidth,h=stk.clientHeight||innerHeight;
 let composer=null;
 // Post-processing scripts are optional: never let a blocked CDN add-on prevent the campus scene from rendering.
 try{
-  if(THREE.EffectComposer&&THREE.RenderPass&&THREE.UnrealBloomPass&&THREE.CopyShader&&THREE.LuminosityHighPassShader){
+  if(!LOW&&THREE.EffectComposer&&THREE.RenderPass&&THREE.UnrealBloomPass&&THREE.CopyShader&&THREE.LuminosityHighPassShader){
     composer=new THREE.EffectComposer(R);
     composer.addPass(new THREE.RenderPass(S,cam));
     composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(stk.clientWidth||innerWidth,stk.clientHeight||innerHeight),MOB ? .42 : .72,.65,.82));
@@ -4010,10 +4010,12 @@ try{
   }else{console.warn('NSS 3D: optional bloom scripts unavailable; using the standard renderer.');}
 }catch(postInitError){console.warn('NSS 3D: bloom initialization failed; using the standard renderer.',postInitError);composer=null;window.__nssJourneyComposer=null;}
 
-var vis=true,last=0,nfc=0,acc=0,tuned=false;
-new IntersectionObserver(function(e){vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
+var vis=true,last=0,nfc=0,acc=0,tuned=false,rafActive=false;
+function startFrame(){if(!rafActive&&vis&&!document.hidden){rafActive=true;requestAnimationFrame(fr)}}
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)startFrame()},{rootMargin:'100px'}).observe(sec);
+document.addEventListener('visibilitychange',function(){if(document.hidden){rafActive=false;last=0}else startFrame()},{passive:true});
 S.traverse(function(o){if(o.isInstancedMesh)o.frustumCulled=false});
-function fr(ts){requestAnimationFrame(fr);var dt=Math.min(.1,(ts-last)/1000||.016);last=ts;if(!vis&&nfc>=3)return;
+function fr(ts){if(!vis||document.hidden){last=0;rafActive=false;return}var dt=Math.min(.1,(ts-last)/1000||.016);last=ts;
  var r=sec.getBoundingClientRect(),m=r.height-innerHeight;
  if(auto&&m>0){if(-r.top>=m-1)setAuto(false);else scrollTo({top:scrollY+dt*m/AUTO_SECS,behavior:'instant'})}
  target=m>0?cl01(-r.top/m):0;cur+=(target-cur)*(RM?1:.2);
@@ -4027,11 +4029,11 @@ function fr(ts){requestAnimationFrame(fr);var dt=Math.min(.1,(ts-last)/1000||.01
  cam.fov=(cam.aspect<1?65:50)+(RM?0:Math.min(Math.abs(target-cur)*400,7));cam.updateProjectionMatrix();
  try{if(composer)composer.render();else R.render(S,cam);}catch(renderError){console.warn('NSS 3D post-processing failed; using the standard renderer.',renderError);try{R.render(S,cam)}catch(baseRenderError){console.error('NSS 3D renderer failed.',baseRenderError);fallback3D();return}}
  if(!window.__nss3dReady){ready3D();if(jld){jld.style.opacity=0;setTimeout(function(){jld.remove()},900)}}
- if(!tuned){acc+=dt;nfc++;if(nfc==150){tuned=true;if(acc/150>.027){R.setPixelRatio(1);rs();sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}}
+ if(!tuned){acc+=dt;nfc++;if(nfc==150){tuned=true;if(acc/150>.027){R.setPixelRatio(LOW?1:.9);rs();if(!LOW){sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}}}
  var q=p*N,ix=Math.min(N-1,Math.floor(q)),l=q-ix;
  els.forEach(function(e,j){if(j!==ix){e.style.opacity=0;e.style.pointerEvents='none';return}var o=Math.min(1,l/.2,(1-l)/.2);if(j===0&&l<.2)o=1;if(j===N-1&&l>.8)o=1;o=Math.max(0,o);e.style.opacity=o;e.style.pointerEvents=o>.5?'auto':'none';e.style.transform='translateY('+(1-o)*22+'px)'});
  dots.forEach(function(d,j){d.classList.toggle('on',j===ix)});jbar.style.transform='scaleX('+p+')';jtx.textContent=p>=.995?'JOURNEY COMPLETE · EXPLORE NSS ↓':'NSS 3D FILM · '+Math.round(p*100)+'%'}
-cam.position.copy(AE.p);requestAnimationFrame(fr);
+cam.position.copy(AE.p);startFrame();
 })();
 </script>
 <script id="nss-flashcards">
