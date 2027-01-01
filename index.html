@@ -5763,5 +5763,16 @@ body.nss-gate-open{overflow:hidden}
   #homeView #before-after .info-card{padding:22px!important}
 }
 </style>
+<style id="nss-before-after-image-visibility-fix">
+#homeView #before-after .before-after.reveal,
+#homeView #before-after .before-after.reveal.visible{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;transition:none!important}
+#homeView #before-after .before-after img,
+#homeView #before-after .before-after img.after{display:block!important;opacity:1!important;visibility:visible!important;filter:none!important;backface-visibility:visible!important;transform:none!important;pointer-events:none!important}
+#homeView #before-after .before-after img:first-of-type{z-index:1!important;clip-path:none!important}
+#homeView #before-after .before-after img.after{z-index:2!important}
+#homeView #before-after .before-after .slider{z-index:10!important;opacity:1!important}
+#homeView #before-after .before-after .divider,
+#homeView #before-after .before-after .badge{z-index:11!important}
+</style>
 </body>
 </html>
