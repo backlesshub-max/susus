@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rahacollegenss.in/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -141,11 +141,20 @@
       <image:caption>Raha College NSS volunteers interacting with students during a school outreach programme in Assam.</image:caption>
       <image:title>Volunteer and Student Interaction During School Outreach | Raha College NSS, Nagaon, Assam</image:title>
     </image:image>
-  </url>
-  <url>
-    <loc>https://rahacollegenss.in/pages/privacy.html</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-main-gate-a-place-to-learn-and-serve-27.webp</image:loc>
+      <image:caption>Main entrance gate of Raha College, Nagaon, Assam, featured in the Raha College NSS campus journey.</image:caption>
+      <image:title>Raha College Main Entrance Gate | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-entrance.jpg</image:loc>
+      <image:caption>Photograph of the Raha College entrance in Nagaon, Assam, representing the college campus associated with the NSS unit.</image:caption>
+      <image:title>Raha College Entrance Photograph | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-principal.jpg</image:loc>
+      <image:caption>Principal photograph used on the Raha College NSS portal in the institutional information section.</image:caption>
+      <image:title>Raha College Principal Photograph | Raha College NSS, Nagaon, Assam</image:title>
+    </image:image>
   </url>
 </urlset>
