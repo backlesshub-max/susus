@@ -4061,7 +4061,7 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
     haze.position.set(-155+i*39,19+i*3,-95-i*22);S.add(haze);
   }
   const cloudTex=(()=>{
-    const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d);
+    const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
     const g=x.createRadialGradient(128,128,8,128,128,124);g.addColorStop(0,'rgba(255,255,255,.64)');g.addColorStop(.42,'rgba(255,255,255,.34)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
     return new THREE.CanvasTexture(c);
   })();
@@ -4106,8 +4106,8 @@ function setAuto(v){auto=v;if(apb){apb.textContent=v?'❚❚ Pause':'▶ Auto-pl
 if(apb)apb.onclick=function(){if(auto){setAuto(false);return}var r=sec.getBoundingClientRect(),m=r.height-innerHeight;if(r.top>40||-r.top>=m-4)scrollTo({top:scrollY+r.top,behavior:'instant'});setAuto(true)};
 if(skp)skp.onclick=function(){setAuto(false);var t=document.getElementById('about-nss');if(t)t.scrollIntoView({behavior:'instant',block:'start'})};
 ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(!auto)return;if(e.target&&e.target.closest&&e.target.closest('.jt'))return;setAuto(false)},{passive:true})});
-function rs(){var w=stk.clientWidth||innerWidth,h=stk.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?65:50;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
-const composer=new THREE.EffectComposer(R);
+function rs(){var w=stk.clientWidth||innerWidth,h=stk.clientHeight||innerHeight;R.setSize(w,h,false);if(window.__nssJourneyComposer)window.__nssJourneyComposer.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?65:50;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const composer=new THREE.EffectComposer(R);window.__nssJourneyComposer=composer;
 composer.addPass(new THREE.RenderPass(S,cam));
 const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(stk.clientWidth||innerWidth,stk.clientHeight||innerHeight),MOB?.42:.72,.65,.82);
 composer.addPass(bloom);
