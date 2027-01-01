@@ -4086,14 +4086,14 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
     fragmentShader:`varying vec3 vWorldPos;uniform float uTime;uniform vec3 uCloudColor;uniform vec3 uSunDir;
       float hash31(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
       float noise3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hash31(i),hash31(i+vec3(1,0,0)),f.x),mix(hash31(i+vec3(0,1,0)),hash31(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash31(i+vec3(0,0,1)),hash31(i+vec3(1,0,1)),f.x),mix(hash31(i+vec3(0,1,1)),hash31(i+vec3(1,1,1)),f.x),f.y),f.z);}
-      float densityAt(vec3 p){vec3 q=p*.027+vec3(uTime*.003,0.,uTime*.0015);float n=noise3(q)*.55+noise3(q*2.1)*.28+noise3(q*4.2)*.17;float vertical=1.-smoothstep(.35,.95,abs(p.y));return smoothstep(.48,.72,n)*vertical*.085;}
+      float densityAt(vec3 p){vec3 local=p-vec3(0.,115.,-35.);vec3 q=local*.027+vec3(uTime*.003,0.,uTime*.0015);float n=noise3(q)*.55+noise3(q*2.1)*.28+noise3(q*4.2)*.17;float vertical=smoothstep(-33.,-18.,local.y)*(1.-smoothstep(18.,33.,local.y));float cloudMask=smoothstep(.42,.68,n);return cloudMask*vertical*.055;}
       void main(){
         vec3 ro=cameraPosition,rd=normalize(vWorldPos-ro);
         vec3 bmin=vec3(-280.,82.,-215.),bmax=vec3(280.,148.,145.);
-        vec3 inv=1./rd;vec3 t0=(bmin-ro)*inv,t1=(bmax-ro)*inv;
+        vec3 safeRd=sign(rd)*max(abs(rd),vec3(.0001));vec3 inv=1./safeRd;vec3 t0=(bmin-ro)*inv,t1=(bmax-ro)*inv;
         vec3 lo=min(t0,t1),hi=max(t0,t1);float tEnter=max(max(lo.x,lo.y),lo.z),tExit=min(min(hi.x,hi.y),hi.z);
         if(tExit<=max(tEnter,0.))discard;
-        float a=max(tEnter,0.),stepLen=(tExit-a)/52.;float trans=1.;vec3 accum=vec3(0.);
+        float a=max(tEnter,0.),stepLen=(tExit-a)/52.;if(stepLen<.001)discard;float trans=1.;vec3 accum=vec3(0.);
         for(int i=0;i<52;i++){float t=a+(float(i)+.5)*stepLen;vec3 p=ro+rd*t;float d=densityAt(p);float light=.55+.45*max(dot(normalize(uSunDir),vec3(.15,.8,.2)),0.);vec3 c=uCloudColor*light+vec3(.13,.16,.2)*pow(max(dot(rd,normalize(uSunDir)),0.),5.);float alpha=1.-exp(-d*stepLen);accum+=trans*alpha*c;trans*=1.-alpha;if(trans<.035)break;}
         float opacity=1.-trans;if(opacity<.012)discard;gl_FragColor=vec4(accum/max(opacity,.001),opacity*.82);
       }`
