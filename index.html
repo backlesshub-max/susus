@@ -2310,6 +2310,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
   }
   function track(img){
     if(img._nsk||L.contains(img))return;img._nsk=1;
+    img.loading='eager'; /* Start every page image during the initial visit, not only after scrolling. */
     if(img.complete&&img.naturalWidth>0)return;
     if(img.complete&&img.naturalWidth===0&&img.getAttribute('src')){return fail(img);}
     img.classList.add('nsk-pending');placeImageRing(img);
