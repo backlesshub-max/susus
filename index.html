@@ -3713,7 +3713,8 @@ document.addEventListener('click',function(e){
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script id="nss-3d-journey">(function(){
 var root=document.documentElement,sec=document.getElementById('journey3d');
-function ready3D(){window.__nss3dReady=true;try{window.dispatchEvent(new Event('nss3d-ready'))}catch(e){}}
+var readyWatch=setTimeout(function(){if(!window.__nss3dReady){console.error('NSS 3D journey initialization timed out; releasing the page loader.');fallback3D();}},12000);
+function ready3D(){if(window.__nss3dReady)return;clearTimeout(readyWatch);window.__nss3dReady=true;try{window.dispatchEvent(new Event('nss3d-ready'))}catch(e){}}
 function fallback3D(){ready3D();if(!sec)return;sec.classList.add('journey-fallback');var msg=sec.querySelector('.jl');if(msg){msg.innerHTML='The 3D campus preview is not available in this browser. The full NSS website is still ready below.<a href="#about-nss">Explore the NSS portal ↓</a>';msg.style.opacity='1'}}
 if(!sec){ready3D();return}
 if(!window.THREE){fallback3D();return}
@@ -4126,8 +4127,9 @@ function fr(ts){requestAnimationFrame(fr);var dt=Math.min(.1,(ts-last)/1000||.01
  sun.color.setRGB(1,.96-.3*cur*cur,.84-.45*cur*cur);sun.position.set(-60+110*cur,95-35*cur,60);
  var f=frame(cur);cam.position.lerp(f.P,RM?1:.5);tmpL.lerp(f.L,RM?1:.12);if(!RM)cam.position.y+=Math.sin(tt*.9)*.12;cam.lookAt(tmpL);
  cam.fov=(cam.aspect<1?65:50)+(RM?0:Math.min(Math.abs(target-cur)*400,7));cam.updateProjectionMatrix();
- composer.render();
- if(!tuned){acc+=dt;nfc++;if(nfc==3){ready3D();if(jld){jld.style.opacity=0;setTimeout(function(){jld.remove()},900)}}if(nfc==150){tuned=true;if(acc/fc>.027){R.setPixelRatio(1);rs();sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}}
+ try{composer.render();}catch(renderError){console.warn('NSS 3D post-processing failed; using the standard renderer.',renderError);try{R.render(S,cam)}catch(baseRenderError){console.error('NSS 3D renderer failed.',baseRenderError);fallback3D();return}}
+ if(!window.__nss3dReady){ready3D();if(jld){jld.style.opacity=0;setTimeout(function(){jld.remove()},900)}}
+ if(!tuned){acc+=dt;nfc++;if(nfc==150){tuned=true;if(acc/150>.027){R.setPixelRatio(1);rs();sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}}
  var q=p*N,ix=Math.min(N-1,Math.floor(q)),l=q-ix;
  els.forEach(function(e,j){if(j!==ix){e.style.opacity=0;e.style.pointerEvents='none';return}var o=Math.min(1,l/.2,(1-l)/.2);if(j===0&&l<.2)o=1;if(j===N-1&&l>.8)o=1;o=Math.max(0,o);e.style.opacity=o;e.style.pointerEvents=o>.5?'auto':'none';e.style.transform='translateY('+(1-o)*22+'px)'});
  dots.forEach(function(d,j){d.classList.toggle('on',j===ix)});jbar.style.transform='scaleX('+p+')';jtx.textContent=p>=.995?'JOURNEY COMPLETE · EXPLORE NSS ↓':'NSS 3D FILM · '+Math.round(p*100)+'%'}
