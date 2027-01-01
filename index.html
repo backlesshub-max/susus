@@ -3565,7 +3565,8 @@ document.addEventListener('click',function(e){
   else{hv.classList.remove('hidden');var ft=document.getElementById('footer');if(ft)ft.classList.remove('hidden');}
 },true);
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
@@ -3574,7 +3575,7 @@ document.addEventListener('click',function(e){
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script id="nss-3d-journey">(function(){
 var root=document.documentElement,sec=document.getElementById('journey3d');
-var readyWatch=setTimeout(function(){if(!window.__nss3dReady){console.error('NSS 3D journey initialization timed out; releasing the page loader.');fallback3D();}},12000);
+var readyWatch=setTimeout(function(){if(!window.__nss3dReady){console.error('NSS 3D journey initialization timed out; releasing the page loader.');fallback3D();}},45000);
 function ready3D(){if(window.__nss3dReady)return;clearTimeout(readyWatch);window.__nss3dReady=true;try{window.dispatchEvent(new Event('nss3d-ready'))}catch(e){}}
 function fallback3D(){ready3D();if(!sec)return;sec.classList.add('journey-fallback');var msg=sec.querySelector('.jl');if(msg){msg.innerHTML='The 3D campus preview is not available in this browser. The full NSS website is still ready below.<a href="#about-nss">Explore the NSS portal ↓</a>';msg.style.opacity='1'}}
 if(!sec){ready3D();return}
