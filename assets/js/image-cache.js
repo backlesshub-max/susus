@@ -22,8 +22,8 @@
   function start(){
     if(!("serviceWorker" in navigator)||!window.isSecureContext)return;
     navigator.serviceWorker.register(workerPath,{scope:"/",updateViaCache:"none"}).then(function(reg){
-      var worker=reg.active||reg.waiting||reg.installing;
-      if(worker)send(worker);
+      /* Only message an active worker. Messages sent to an installing worker can be lost during first activation. */
+      if(reg.active)send(reg.active);
       navigator.serviceWorker.ready.then(function(ready){send(ready.active);});
       navigator.serviceWorker.addEventListener("controllerchange",function(){send(navigator.serviceWorker.controller);});
       if(window.MutationObserver){
