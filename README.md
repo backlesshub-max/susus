@@ -96,7 +96,7 @@ A photograph in the gallery is a record of an activity; it should not, by itself
 
 ## About this repository
 
-This GitHub repository contains the files used for the NSS Raha College website. The main website entry point is `index.html`. Supporting files such as `robots.txt` and `sitemap.xml` help search engines discover the public pages. Documentation and issue templates help organise suggestions, corrections and technical reports.
+This GitHub repository contains the files used for the NSS Raha College website. The main website entry point is `index.html`, which serves as the public single-page portal. The HTML files in `pages/` are content fragments loaded inside that portal, not separate standalone pages. `robots.txt` points search engines to `sitemap.xml`; the sitemap lists the canonical homepage and all 36 image assets used by the site. Documentation and issue templates help organise suggestions, corrections and technical reports.
 
 The website is focused on NSS-related information associated with Raha College. It is not intended to represent every department, service or administrative function of the college.
 
