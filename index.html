@@ -3828,6 +3828,25 @@ function bld(key,name,x0,y0,x1,y1,fl,col,info,label,rk){let w=(x1-x0)/14*1.12,d=
  let bf=4,bm=1e9;[[0,w/2+2.2,0],[1,-w/2-2.2,0],[4,0,d/2+2.2],[5,0,-d/2-2.2]].forEach(f=>{const px=x+f[1],pz=z+f[2];let q0=1e9;for(const p of roadPts){const q=(p.x-px)*(p.x-px)+(p.z-pz)*(p.z-pz);if(q<q0)q0=q}if(q0<bm){bm=q0;bf=f[0]}});
  const lx=litM(facade(col,fl,d,false)),lz=litM(facade(col,fl,w,false)),rf=M(0x6b6f73),mt=[lx,lx,rf,rf,lz,lz];mt[bf]=litM(facade(col,fl,bf<2?d:w,true));
  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mt);m.position.set(x,h/2,z);S.add(m);tag(key,m);
+ // Architectural detailing applied to each mapped campus block: floor string-courses,
+ // corner pilasters, window-sill bands and a crisp roof fascia.
+ const trim=new THREE.MeshStandardMaterial({color:0xe2e4df,metalness:.22,roughness:.48,emissive:0x101820,emissiveIntensity:.12});
+ const shadowTrim=new THREE.MeshStandardMaterial({color:0x59636a,metalness:.38,roughness:.58});
+ for(let f=1;f<fl;f++){
+   const yy=f*3.2*1.2-.075;
+   const bandA=new THREE.Mesh(new THREE.BoxGeometry(w+.18,.11,d+.18),trim);
+   bandA.position.set(x,yy,z);bandA.castShadow=true;bandA.receiveShadow=true;S.add(bandA);
+   const shadowBand=new THREE.Mesh(new THREE.BoxGeometry(w+.22,.035,d+.22),shadowTrim);
+   shadowBand.position.set(x,yy-.075,z);S.add(shadowBand);
+ }
+ [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([sx,sz])=>{
+   const pilaster=new THREE.Mesh(new THREE.BoxGeometry(.16,h+.12,.16),trim);
+   pilaster.position.set(x+sx*(w/2+.015),h/2,z+sz*(d/2+.015));pilaster.castShadow=true;S.add(pilaster);
+   const cap=new THREE.Mesh(new THREE.BoxGeometry(.25,.12,.25),trim);
+   cap.position.set(x+sx*(w/2+.015),h+.06,z+sz*(d/2+.015));S.add(cap);
+ });
+ const fascia=new THREE.Mesh(new THREE.BoxGeometry(w+.32,.16,d+.32),shadowTrim);
+ fascia.position.set(x,h+.08,z);fascia.castShadow=true;S.add(fascia);
  if(key==='sem'||rk==='flat'){flatRoof(key,x,z,w,d,h);return}
  const c=new THREE.Mesh(new THREE.BoxGeometry(w+1.2,.4,d+1.2),M(0x8f959a));c.position.set(x,h+.2,z);S.add(c);tag(key,c);
  const cg0=new THREE.ConeGeometry(1,1,4);cg0.rotateY(Math.PI/4);const cg=cg0.toNonIndexed();cg.computeVertexNormals();
