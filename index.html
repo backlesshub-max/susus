@@ -4059,20 +4059,28 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
       mirror.rotation.x=-Math.PI/2;mirror.position.set(q[0],.105,q[1]);mirror.material.transparent=true;mirror.material.opacity=.68;S.add(mirror);
     });
   }
-  // Volumetric cloud field: layered density sampling, soft erosion and directional silver lining.
+  // True ray-marched volumetric cloud box. Density is sampled in 3D and integrated along view rays.
   const cloudVolumeMat=new THREE.ShaderMaterial({
-    transparent:true,depthWrite:false,side:THREE.DoubleSide,
-    uniforms:{uTime:{value:0},uSun:{value:new THREE.Vector3(-.55,.72,.42).normalize()},uTint:{value:new THREE.Color(0xe7f3ff)}},
-    vertexShader:`varying vec2 vUv; varying vec3 vWorld; void main(){vUv=uv;vec4 wp=modelMatrix*vec4(position,1.0);vWorld=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
-    fragmentShader:`varying vec2 vUv; varying vec3 vWorld;uniform float uTime;uniform vec3 uSun;uniform vec3 uTint;
-      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-      float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
-      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(13.1,7.7);a*=.5;}return v;}
-      void main(){vec2 p=vUv*vec2(8.,3.2)+vec2(uTime*.008,0.);float n=fbm(p);float wisps=fbm(p*2.4+vec2(0.,uTime*.003));float field=smoothstep(.43,.73,n*.72+wisps*.28);float edge=smoothstep(0.,.12,min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y)));float density=field*edge*.62;
-      vec3 viewDir=normalize(vec3(vUv-.5,1.));float phase=pow(max(dot(viewDir,uSun),0.),5.);vec3 lit=mix(uTint,vec3(1.),.28+phase*.55);float alpha=density*(.34+phase*.24);if(alpha<.012)discard;gl_FragColor=vec4(lit,alpha);}`
+    transparent:true,depthWrite:false,side:THREE.BackSide,
+    uniforms:{uTime:{value:0},uCloudColor:{value:new THREE.Color(0xdcecff)},uSunDir:{value:new THREE.Vector3(-.55,.72,.42).normalize()}},
+    vertexShader:`varying vec3 vWorldPos;void main(){vec4 wp=modelMatrix*vec4(position,1.0);vWorldPos=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
+    fragmentShader:`varying vec3 vWorldPos;uniform float uTime;uniform vec3 uCloudColor;uniform vec3 uSunDir;
+      float hash31(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+      float noise3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hash31(i),hash31(i+vec3(1,0,0)),f.x),mix(hash31(i+vec3(0,1,0)),hash31(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash31(i+vec3(0,0,1)),hash31(i+vec3(1,0,1)),f.x),mix(hash31(i+vec3(0,1,1)),hash31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+      float densityAt(vec3 p){vec3 q=p*.027+vec3(uTime*.003,0.,uTime*.0015);float n=noise3(q)*.55+noise3(q*2.1)*.28+noise3(q*4.2)*.17;float vertical=1.-smoothstep(.35,.95,abs(p.y));return smoothstep(.48,.72,n)*vertical*.085;}
+      void main(){
+        vec3 ro=cameraPosition,rd=normalize(vWorldPos-ro);
+        vec3 bmin=vec3(-280.,82.,-215.),bmax=vec3(280.,148.,145.);
+        vec3 inv=1./rd;vec3 t0=(bmin-ro)*inv,t1=(bmax-ro)*inv;
+        vec3 lo=min(t0,t1),hi=max(t0,t1);float tEnter=max(max(lo.x,lo.y),lo.z),tExit=min(min(hi.x,hi.y),hi.z);
+        if(tExit<=max(tEnter,0.))discard;
+        float a=max(tEnter,0.),stepLen=(tExit-a)/52.;float trans=1.;vec3 accum=vec3(0.);
+        for(int i=0;i<52;i++){float t=a+(float(i)+.5)*stepLen;vec3 p=ro+rd*t;float d=densityAt(p);float light=.55+.45*max(dot(normalize(uSunDir),vec3(.15,.8,.2)),0.);vec3 c=uCloudColor*light+vec3(.13,.16,.2)*pow(max(dot(rd,normalize(uSunDir)),0.),5.);float alpha=1.-exp(-d*stepLen);accum+=trans*alpha*c;trans*=1.-alpha;if(trans<.035)break;}
+        float opacity=1.-trans;if(opacity<.012)discard;gl_FragColor=vec4(accum/max(opacity,.001),opacity*.82);
+      }`
   });
-  const cloudVolume=new THREE.Mesh(new THREE.PlaneGeometry(560,360),cloudVolumeMat);
-  cloudVolume.rotation.x=-Math.PI/2;cloudVolume.position.set(0,112,-35);cloudVolume.renderOrder=3;S.add(cloudVolume);
+  const cloudVolume=new THREE.Mesh(new THREE.BoxGeometry(560,66,360),cloudVolumeMat);
+  cloudVolume.position.set(0,115,-35);cloudVolume.renderOrder=3;S.add(cloudVolume);
   window.__nssVolumetricCloudMaterial=cloudVolumeMat;
   // Multi-layer aerial perspective haze, softened with depth-aware exponential scene fog.
   const hazeMat=new THREE.SpriteMaterial({color:0xd9e9f1,transparent:true,opacity:.095,depthWrite:false,fog:false});
@@ -4134,6 +4142,12 @@ try{
     composer=new THREE.EffectComposer(R);
     composer.addPass(new THREE.RenderPass(S,cam));
     composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(stk.clientWidth||innerWidth,stk.clientHeight||innerHeight),MOB ? .42 : .72,.65,.82));
+    // Filmic finishing pass: exposure, contrast, saturation and subtle vignette after bloom.
+    composer.addPass(new THREE.ShaderPass({
+      uniforms:{tDiffuse:{value:null},uExposure:{value:1.04},uContrast:{value:1.055},uSaturation:{value:1.08},uVignette:{value:.16}},
+      vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+      fragmentShader:`uniform sampler2D tDiffuse;uniform float uExposure,uContrast,uSaturation,uVignette;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);vec3 col=c.rgb*uExposure;col=(col-.5)*uContrast+.5;float l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,uSaturation);float v=1.-uVignette*smoothstep(.25,.78,distance(vUv,vec2(.5)));col*=v;gl_FragColor=vec4(col,c.a);}`
+    }));
     window.__nssJourneyComposer=composer;
   }else{console.warn('NSS 3D: optional bloom scripts unavailable; using the standard renderer.');}
 }catch(postInitError){console.warn('NSS 3D: bloom initialization failed; using the standard renderer.',postInitError);composer=null;window.__nssJourneyComposer=null;}
