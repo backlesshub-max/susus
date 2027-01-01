@@ -3722,7 +3722,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=innerWidth<80
 try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!MOB,powerPreference:'high-performance'})}catch(e){fallback3D();return}
 sec.style.display='block';
 R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
-const S=new THREE.Scene();const SK=document.createElement('canvas');SK.width=2;SK.height=256;const SKC=SK.getContext('2d');S.background=new THREE.CanvasTexture(SK);function paintSky(a,b,c){const g=SKC.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(.6,b);g.addColorStop(1,c);SKC.fillStyle=g;SKC.fillRect(0,0,2,256);S.background.needsUpdate=true}paintSky('#4f8fd6','#a9d3ee','#e8f1ef');S.fog=new THREE.Fog(0xcfe2ec,170,430);
+const S=new THREE.Scene();const SK=document.createElement('canvas');SK.width=2;SK.height=256;const SKC=SK.getContext('2d');S.background=new THREE.CanvasTexture(SK);function paintSky(a,b,c){const g=SKC.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(.6,b);g.addColorStop(1,c);SKC.fillStyle=g;SKC.fillRect(0,0,2,256);S.background.needsUpdate=true}paintSky('#4f8fd6','#a9d3ee','#e8f1ef');S.fog=new THREE.FogExp2(0xcfe2ec,.00215);
 const cam=new THREE.PerspectiveCamera(50,1,.5,600);
 const hemi=new THREE.HemisphereLight(0xe8f6ff,0x3c6b3a,.85);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1d0,1.1);sun.position.set(-50,90,60);sun.castShadow=true;
@@ -4054,7 +4054,22 @@ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=3+(i%3)*1.1;d.position.set(X(720)
       mirror.rotation.x=-Math.PI/2;mirror.position.set(q[0],.105,q[1]);mirror.material.transparent=true;mirror.material.opacity=.68;S.add(mirror);
     });
   }
-  // Layered volumetric-style haze sheets and soft procedural cloud banks.
+  // Volumetric cloud field: layered density sampling, soft erosion and directional silver lining.
+  const cloudVolumeMat=new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,side:THREE.DoubleSide,
+    uniforms:{uTime:{value:0},uSun:{value:new THREE.Vector3(-.55,.72,.42).normalize()},uTint:{value:new THREE.Color(0xe7f3ff)}},
+    vertexShader:`varying vec2 vUv; varying vec3 vWorld; void main(){vUv=uv;vec4 wp=modelMatrix*vec4(position,1.0);vWorld=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
+    fragmentShader:`varying vec2 vUv; varying vec3 vWorld;uniform float uTime;uniform vec3 uSun;uniform vec3 uTint;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(13.1,7.7);a*=.5;}return v;}
+      void main(){vec2 p=vUv*vec2(8.,3.2)+vec2(uTime*.008,0.);float n=fbm(p);float wisps=fbm(p*2.4+vec2(0.,uTime*.003));float field=smoothstep(.43,.73,n*.72+wisps*.28);float edge=smoothstep(0.,.12,min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y)));float density=field*edge*.62;
+      vec3 viewDir=normalize(vec3(vUv-.5,1.));float phase=pow(max(dot(viewDir,uSun),0.),5.);vec3 lit=mix(uTint,vec3(1.),.28+phase*.55);float alpha=density*(.34+phase*.24);if(alpha<.012)discard;gl_FragColor=vec4(lit,alpha);}`
+  });
+  const cloudVolume=new THREE.Mesh(new THREE.PlaneGeometry(560,360),cloudVolumeMat);
+  cloudVolume.rotation.x=-Math.PI/2;cloudVolume.position.set(0,112,-35);cloudVolume.renderOrder=3;S.add(cloudVolume);
+  window.__nssVolumetricCloudMaterial=cloudVolumeMat;
+  // Multi-layer aerial perspective haze, softened with depth-aware exponential scene fog.
   const hazeMat=new THREE.SpriteMaterial({color:0xd9e9f1,transparent:true,opacity:.095,depthWrite:false,fog:false});
   for(let i=0;i<9;i++){
     const haze=new THREE.Sprite(hazeMat.clone());haze.scale.set(180+i*18,24+i*4,1);
@@ -4127,7 +4142,7 @@ function fr(ts){requestAnimationFrame(fr);var dt=Math.min(.1,(ts-last)/1000||.01
  target=m>0?cl01(-r.top/m):0;cur+=(target-cur)*(RM?1:.2);
  var tt=ts*.001,p=Math.min(.9999,cur);
  birdsUpdate(tt);
- if(window.__nssCinematicClouds){window.__nssCinematicClouds.children.forEach(c=>{c.position.x+=dt*c.userData.drift;if(c.position.x>245)c.position.x=-245})}
+ if(window.__nssCinematicClouds){window.__nssCinematicClouds.children.forEach(c=>{c.position.x+=dt*c.userData.drift;if(c.position.x>245)c.position.x=-245})}if(window.__nssVolumetricCloudMaterial)window.__nssVolumetricCloudMaterial.uniforms.uTime.value=tt;
 
  {const go=1-ss((Math.hypot(cam.position.x-REG.g1.pos.x,cam.position.z-REG.g1.pos.z)-8)/16);(window.GL||[]).forEach(g=>{g.rotation.y+=(g.userData.s*go*1.75-g.rotation.y)*(RM?1:.12)})}
  sun.color.setRGB(1,.96-.3*cur*cur,.84-.45*cur*cur);sun.position.set(-60+110*cur,95-35*cur,60);
