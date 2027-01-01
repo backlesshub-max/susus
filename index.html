@@ -4107,10 +4107,16 @@ if(apb)apb.onclick=function(){if(auto){setAuto(false);return}var r=sec.getBoundi
 if(skp)skp.onclick=function(){setAuto(false);var t=document.getElementById('about-nss');if(t)t.scrollIntoView({behavior:'instant',block:'start'})};
 ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(!auto)return;if(e.target&&e.target.closest&&e.target.closest('.jt'))return;setAuto(false)},{passive:true})});
 function rs(){var w=stk.clientWidth||innerWidth,h=stk.clientHeight||innerHeight;R.setSize(w,h,false);if(window.__nssJourneyComposer)window.__nssJourneyComposer.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?65:50;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
-const composer=new THREE.EffectComposer(R);window.__nssJourneyComposer=composer;
-composer.addPass(new THREE.RenderPass(S,cam));
-const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(stk.clientWidth||innerWidth,stk.clientHeight||innerHeight),MOB?.42:.72,.65,.82);
-composer.addPass(bloom);
+let composer=null;
+// Post-processing scripts are optional: never let a blocked CDN add-on prevent the campus scene from rendering.
+try{
+  if(THREE.EffectComposer&&THREE.RenderPass&&THREE.UnrealBloomPass&&THREE.CopyShader&&THREE.LuminosityHighPassShader){
+    composer=new THREE.EffectComposer(R);
+    composer.addPass(new THREE.RenderPass(S,cam));
+    composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(stk.clientWidth||innerWidth,stk.clientHeight||innerHeight),MOB ? .42 : .72,.65,.82));
+    window.__nssJourneyComposer=composer;
+  }else{console.warn('NSS 3D: optional bloom scripts unavailable; using the standard renderer.');}
+}catch(postInitError){console.warn('NSS 3D: bloom initialization failed; using the standard renderer.',postInitError);composer=null;window.__nssJourneyComposer=null;}
 
 var vis=true,last=0,nfc=0,acc=0,tuned=false;
 new IntersectionObserver(function(e){vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
@@ -4127,7 +4133,7 @@ function fr(ts){requestAnimationFrame(fr);var dt=Math.min(.1,(ts-last)/1000||.01
  sun.color.setRGB(1,.96-.3*cur*cur,.84-.45*cur*cur);sun.position.set(-60+110*cur,95-35*cur,60);
  var f=frame(cur);cam.position.lerp(f.P,RM?1:.5);tmpL.lerp(f.L,RM?1:.12);if(!RM)cam.position.y+=Math.sin(tt*.9)*.12;cam.lookAt(tmpL);
  cam.fov=(cam.aspect<1?65:50)+(RM?0:Math.min(Math.abs(target-cur)*400,7));cam.updateProjectionMatrix();
- try{composer.render();}catch(renderError){console.warn('NSS 3D post-processing failed; using the standard renderer.',renderError);try{R.render(S,cam)}catch(baseRenderError){console.error('NSS 3D renderer failed.',baseRenderError);fallback3D();return}}
+ try{if(composer)composer.render();else R.render(S,cam);}catch(renderError){console.warn('NSS 3D post-processing failed; using the standard renderer.',renderError);try{R.render(S,cam)}catch(baseRenderError){console.error('NSS 3D renderer failed.',baseRenderError);fallback3D();return}}
  if(!window.__nss3dReady){ready3D();if(jld){jld.style.opacity=0;setTimeout(function(){jld.remove()},900)}}
  if(!tuned){acc+=dt;nfc++;if(nfc==150){tuned=true;if(acc/150>.027){R.setPixelRatio(1);rs();sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}}
  var q=p*N,ix=Math.min(N-1,Math.floor(q)),l=q-ix;
