@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Allow: /pages/privacy.html
 
-# Keep the homepage and its CSS, JavaScript, image and other rendering resources crawlable.
-# The homepage contains the NSS Special Camp gallery with 27 photographs.
-# The gallery is part of the homepage, not a separate /3d-animation/ URL.
+# Keep the homepage, its CSS, JavaScript, gallery photographs and other rendering resources crawlable.
+# The 3D gallery and before/after comparison are sections of the homepage, not separate URLs.
 
 Sitemap: https://rahacollegenss.in/sitemap.xml
