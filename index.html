@@ -5975,8 +5975,8 @@ body.nss-gate-open{overflow:hidden}
 <script src="/assets/js/image-cache.js"></script>
 
 <style id="nss-hidden-sound-settings-css">
-.nss-sound-dot{appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:18px;line-height:1;padding:0 0 0 2px;margin:0 0 0 1px;cursor:pointer;opacity:.58;vertical-align:baseline;transition:opacity .2s,transform .2s}
-.nss-sound-dot:hover,.nss-sound-dot:focus-visible{opacity:1;transform:scale(1.2);outline:none}
+.nss-sound-dot{appearance:none;border:0;background:rgba(16,39,107,.10);color:transparent;font:inherit;font-size:0;line-height:1;width:6px;height:6px;min-width:6px;padding:0;margin:0 0 0 4px;border-radius:50%;cursor:pointer;opacity:.18;vertical-align:middle;transition:opacity .2s,box-shadow .2s}
+.nss-sound-dot:hover,.nss-sound-dot:focus-visible{opacity:.85;box-shadow:0 0 0 4px rgba(16,39,107,.08);outline:none}
 #nssSoundSettings{position:fixed;inset:0;z-index:2147482500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,12,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #nssSoundSettings.is-open{display:flex}
 #nssSoundSettings .nss-sound-panel{width:min(420px,100%);padding:25px;border-radius:25px;background:#fff;color:#102044;box-shadow:0 24px 80px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.6)}
@@ -6005,10 +6005,11 @@ body.nss-gate-open{overflow:hidden}
   </div>
   <div id="nssSoundControls" hidden>
    <h3>Sound controls</h3>
-   <p>Choose one background track. Music is OFF by default and only plays after you turn it on.</p>
-   <div class="nss-sound-row"><strong>Insecurities</strong><button class="nss-sound-toggle" type="button" data-track="insecurities" aria-pressed="false">OFF</button></div>
-   <div class="nss-sound-row"><strong>96 Background Score</strong><button class="nss-sound-toggle" type="button" data-track="score96" aria-pressed="false">OFF</button></div>
-   <div class="nss-sound-row"><strong>Swear On You</strong><button class="nss-sound-toggle" type="button" data-track="swear" aria-pressed="false">OFF</button></div>
+   <p>Choose a track. All four songs are OFF by default, and only one can play at a time.</p>
+   <div class="nss-sound-row"><strong>Galliyan</strong><button class="nss-sound-toggle" type="button" data-track="galliyan" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Dekha Hazaro Dafaa</strong><button class="nss-sound-toggle" type="button" data-track="dekha" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Jaan Ban Gaye</strong><button class="nss-sound-toggle" type="button" data-track="jaan" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Jogi</strong><button class="nss-sound-toggle" type="button" data-track="jogi" aria-pressed="false">OFF</button></div>
    <div class="nss-sound-row"><strong>Button click sound effect</strong><button class="nss-sound-toggle" id="nssClickSoundToggle" type="button" aria-pressed="false">OFF</button></div>
   </div>
   <button class="nss-sound-close" id="nssSoundClose" type="button">Close</button>
@@ -6024,9 +6025,10 @@ body.nss-gate-open{overflow:hidden}
  const code=document.getElementById('nssSoundCode');
  const error=document.getElementById('nssSoundLockError');
  const audios={
-  insecurities:new Audio('/Insecurities(MP3_160K).mp3'),
-  score96:new Audio('/96%20(Theme)%20(From%20_96_)(MP3_160K).mp3'),
-  swear:new Audio('/Swear%20On%20You(MP3_160K).mp3')
+  galliyan:new Audio('/barsha%20sound/Ankit%20Tiwari%20-%20Galliyan%20(Lyrics)%20_%20Ek%20Villain%20_%20(Shraddha%20Kapoor_%20Sidharth%20Malhotra)(MP3_160K).mp3'),
+  dekha:new Audio('/barsha%20sound/DEKHA%20HAZARO%20DAFAA%20(Lyrics)%20ARIJIT%20SINGH%20_%20Aankhein%20hamein%20raas%20aa%20gayi%20Ab%20hum%20yahaan%20se%20jaaye%20kahan(MP3_160K).mp3'),
+  jaan:new Audio('/barsha%20sound/Jaan%20Ban%20Gaye%20-%20Lyrical%20_%20Khuda%20Haafiz%20_%20Vidyut%20J%20_%20Shivaleeka%20O%20_%20Mithoon%20Ft.%20Vishal%20M_%20Asees%20Kaur(MP3_160K).mp3'),
+  jogi:new Audio('/barsha%20sound/Jogi%20-%20Lyrical%20_%20Shaadi%20Mein%20Zaroor%20Aana%20_%20Rajkummar%20Rao_%20Kriti%20Kharbanda%20_%20Arko%20ft%20Aakanksha%20Sharma(MP3_160K).mp3')
  };
  Object.values(audios).forEach(a=>{a.loop=true;a.preload='none';a.volume=.45;});
  let active=null,ctx=null,clickSoundEnabled=false;
@@ -6071,7 +6073,7 @@ body.nss-gate-open{overflow:hidden}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open'))close();});
  document.getElementById('nssSoundUnlockForm').addEventListener('submit',e=>{
   e.preventDefault();
-  if(code.value.trim()==='34'){lock.hidden=true;controls.hidden=false;sync();}
+  if(code.value.trim()==='052005'){lock.hidden=true;controls.hidden=false;sync();}
   else{error.textContent='Incorrect code. Please try again.';code.select();}
  });
  root.querySelectorAll('[data-track]').forEach(button=>button.addEventListener('click',async()=>{
