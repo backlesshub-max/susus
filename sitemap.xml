@@ -1,146 +1,201 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <!-- One canonical, indexable homepage. The NSS Special Camp gallery contains 27 photographs. -->
   <url>
     <loc>https://rahacollegenss.in/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/raha-college-main-gate-a-place-to-learn-and-serve-27.webp</image:loc>
+      <image:caption>Raha College entrance</image:caption>
+      <image:title>Raha College entrance | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/gallery-balipara-outreach.webp</image:loc>
+      <image:caption>NSS outreach at Balipara</image:caption>
+      <image:title>NSS outreach at Balipara | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/gallery-special-camp-team.webp</image:loc>
+      <image:caption>NSS special camp team</image:caption>
+      <image:title>NSS special camp team | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/gallery-campus-cleanliness-drive.webp</image:loc>
+      <image:caption>Campus cleanliness drive</image:caption>
+      <image:title>Campus cleanliness drive | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/gallery-special-camp-programme.webp</image:loc>
+      <image:caption>NSS camp programme</image:caption>
+      <image:title>NSS camp programme | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollegenss.in/assets/images/gallery-campus-cleaning-activity.webp</image:loc>
+      <image:caption>Campus cleaning activity</image:caption>
+      <image:title>Campus cleaning activity | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ibb.co/gbpyKcR8/file-00000000a16c9208a50d909b63d540ee.png</image:loc>
+      <image:caption>Raha College NSS campus cleanliness drive, before view</image:caption>
+      <image:title>Raha College NSS campus cleanliness drive, before view | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://i.ibb.co/p6g0jy0M/file-00000000dd1c92118255c727e6d7ba35.png</image:loc>
+      <image:caption>Raha College NSS campus cleanliness drive, after view</image:caption>
+      <image:title>Raha College NSS campus cleanliness drive, after view | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollege.co.in/images/principal.jpg</image:loc>
+      <image:caption>Beda Kumar Chaliha, Principal, Raha College</image:caption>
+      <image:title>Beda Kumar Chaliha, Principal, Raha College | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rahacollege.co.in/old/faculty/24.jpg</image:loc>
+      <image:caption>Mr. Parag Das, Raha College</image:caption>
+      <image:title>Mr. Parag Das, Raha College | Raha College NSS</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-campus-cleanliness-drive-01.webp</image:loc>
       <image:caption>Raha College NSS volunteers taking part in a campus cleanliness drive at Raha College, Nagaon, Assam.</image:caption>
-      <image:title>Campus Cleanliness Drive by Raha College NSS Volunteers | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS volunteers taking part in a campus cleanliness drive at Raha College, Nagaon, Assam. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-community-outreach-group-03.webp</image:loc>
       <image:caption>Raha College National Service Scheme volunteers gathered during a community outreach activity in Nagaon, Assam.</image:caption>
-      <image:title>NSS Community Outreach Volunteers from Raha College | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College National Service Scheme volunteers gathered during a community outreach activity in Nagaon, Assam. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-school-outreach-balipara-04.webp</image:loc>
       <image:caption>Raha College NSS school outreach programme at Balipara, showing volunteers engaged in community service in Assam.</image:caption>
-      <image:title>School Outreach at Balipara by Raha College NSS | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS school outreach programme at Balipara, showing volunteers engaged in community service in Assam. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-special-camp-volunteers-05.webp</image:loc>
       <image:caption>Volunteers participating in the Raha College NSS special camp, promoting the National Service Scheme motto Not Me But You.</image:caption>
-      <image:title>Raha College NSS Special Camp Volunteers | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Volunteers participating in the Raha College NSS special camp, promoting the National Service Scheme motto Not Me But You. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteer-camp-session-06.webp</image:loc>
       <image:caption>Raha College NSS volunteers attending a session during the National Service Scheme special camp in Nagaon.</image:caption>
-      <image:title>NSS Volunteer Camp Session at Raha College | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS volunteers attending a session during the National Service Scheme special camp in Nagaon. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteer-camp-activities-07.webp</image:loc>
       <image:caption>A group of activities from the Raha College NSS volunteer camp in Nagaon, Assam.</image:caption>
-      <image:title>Activities During the Raha College NSS Camp | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>A group of activities from the Raha College NSS volunteer camp in Nagaon, Assam. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteers-cleanliness-drive-08.webp</image:loc>
       <image:caption>Raha College NSS volunteers working together in a cleanliness drive as part of campus community service.</image:caption>
-      <image:title>NSS Volunteers in a Cleanliness Drive | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS volunteers working together in a cleanliness drive as part of campus community service. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-campus-cleanliness-drive-09.webp</image:loc>
       <image:caption>A campus cleanliness activity organised by the National Service Scheme unit of Raha College, Nagaon.</image:caption>
-      <image:title>Raha College Campus Cleanliness Activity | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>A campus cleanliness activity organised by the National Service Scheme unit of Raha College, Nagaon. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-campus-cleanliness-drive-10.webp</image:loc>
       <image:caption>Raha College NSS campus cleaning initiative highlighting student volunteering and a clean campus environment.</image:caption>
-      <image:title>Student Volunteers for a Clean Campus | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS campus cleaning initiative highlighting student volunteering and a clean campus environment. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-campus-cleanup-volunteers-11.webp</image:loc>
       <image:caption>Raha College NSS student volunteers taking part in a campus cleanup activity in Nagaon, Assam.</image:caption>
-      <image:title>Campus Cleanup by Raha College NSS | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS student volunteers taking part in a campus cleanup activity in Nagaon, Assam. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-campus-greenery-cleanup-12.webp</image:loc>
       <image:caption>Raha College NSS volunteers helping maintain campus greenery during an environmental cleanliness activity.</image:caption>
-      <image:title>Campus Greenery and Environmental Cleanup | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS volunteers helping maintain campus greenery during an environmental cleanliness activity. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-community-outreach-felicitation-13.webp</image:loc>
       <image:caption>A community outreach felicitation moment involving the Raha College National Service Scheme unit.</image:caption>
-      <image:title>Raha College NSS Community Outreach Felicitation | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>A community outreach felicitation moment involving the Raha College National Service Scheme unit. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteer-cleanliness-drive-14.webp</image:loc>
       <image:caption>A Raha College NSS volunteer participating in a cleanliness drive and community service activity.</image:caption>
-      <image:title>Volunteer Participation in an NSS Cleanliness Drive | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>A Raha College NSS volunteer participating in a cleanliness drive and community service activity. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteers-cleanliness-drive-15.webp</image:loc>
       <image:caption>Students from Raha College NSS working together during a volunteer-led cleanliness drive in Assam.</image:caption>
-      <image:title>Raha College Students in a Cleanliness Drive | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Students from Raha College NSS working together during a volunteer-led cleanliness drive in Assam. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteers-leaf-waste-collection-15.webp</image:loc>
       <image:caption>Raha College NSS volunteers collecting fallen leaves and green waste during a campus cleaning activity.</image:caption>
-      <image:title>Leaf and Green Waste Collection by NSS Volunteers | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS volunteers collecting fallen leaves and green waste during a campus cleaning activity. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-special-camp-not-me-but-you-poster-16.webp</image:loc>
       <image:caption>Poster for the Raha College NSS special camp featuring the National Service Scheme motto Not Me But You.</image:caption>
-      <image:title>Raha College NSS Special Camp Poster: Not Me But You | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Poster for the Raha College NSS special camp featuring the National Service Scheme motto Not Me But You. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-volunteers-cleanliness-drive-17.webp</image:loc>
       <image:caption>Raha College NSS student volunteers taking part in a group cleanliness and campus service activity.</image:caption>
-      <image:title>NSS Student Volunteers at a Cleanliness Drive | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS student volunteers taking part in a group cleanliness and campus service activity. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-waste-collection-cleanup-17.webp</image:loc>
       <image:caption>Waste collection and cleanup activity carried out by Raha College NSS volunteers as part of environmental service.</image:caption>
-      <image:title>Waste Collection and Cleanup by Raha College NSS | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Waste collection and cleanup activity carried out by Raha College NSS volunteers as part of environmental service. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-school-outreach-student-support-18.webp</image:loc>
       <image:caption>Raha College NSS volunteers participating in a school outreach programme to support students in the local community.</image:caption>
-      <image:title>Student Support During Raha College NSS School Outreach | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS volunteers participating in a school outreach programme to support students in the local community. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-school-outreach-learning-material-distribution-19.webp</image:loc>
       <image:caption>Learning material distribution during a school outreach activity organised by Raha College NSS volunteers.</image:caption>
-      <image:title>School Learning Material Distribution by NSS Volunteers | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Learning material distribution during a school outreach activity organised by Raha College NSS volunteers. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-school-community-outreach-20.webp</image:loc>
       <image:caption>Raha College National Service Scheme volunteers during a school and community outreach programme in Assam.</image:caption>
-      <image:title>Raha College NSS School and Community Outreach | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College National Service Scheme volunteers during a school and community outreach programme in Assam. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-special-camp-inauguration-21.webp</image:loc>
       <image:caption>Inauguration of a special camp organised by the Raha College National Service Scheme unit.</image:caption>
-      <image:title>Raha College NSS Special Camp Inauguration | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Inauguration of a special camp organised by the Raha College National Service Scheme unit. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-school-outreach-hygiene-kit-distribution-22.webp</image:loc>
       <image:caption>Hygiene kit distribution during a school outreach and community awareness activity by Raha College NSS.</image:caption>
-      <image:title>Hygiene Kit Distribution During NSS School Outreach | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Hygiene kit distribution during a school outreach and community awareness activity by Raha College NSS. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-special-camp-inauguration-23.webp</image:loc>
       <image:caption>A special camp inauguration event hosted by the National Service Scheme unit of Raha College, Nagaon.</image:caption>
-      <image:title>NSS Special Camp Opening Event at Raha College | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>A special camp inauguration event hosted by the National Service Scheme unit of Raha College, Nagaon. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-school-outreach-midday-meal-24.webp</image:loc>
       <image:caption>Raha College NSS school outreach activity connected with a midday meal programme and student support.</image:caption>
-      <image:title>School Outreach and Midday Meal Activity | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS school outreach activity connected with a midday meal programme and student support. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-special-camp-orientation-session-25.webp</image:loc>
       <image:caption>Orientation session for volunteers participating in the Raha College NSS special camp in Nagaon, Assam.</image:caption>
-      <image:title>Raha College NSS Special Camp Orientation | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Orientation session for volunteers participating in the Raha College NSS special camp in Nagaon, Assam. | Raha College NSS</image:title>
     </image:image>
     <image:image>
       <image:loc>https://rahacollegenss.in/assets/images/raha-college-nss-school-outreach-volunteer-interaction-26.webp</image:loc>
       <image:caption>Raha College NSS volunteers interacting with students during a school outreach programme in Assam.</image:caption>
-      <image:title>Volunteer and Student Interaction During School Outreach | Raha College NSS, Nagaon, Assam</image:title>
+      <image:title>Raha College NSS volunteers interacting with students during a school outreach programme in Assam. | Raha College NSS</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://rahacollegenss.in/pages/privacy.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>
