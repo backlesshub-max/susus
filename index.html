@@ -3648,7 +3648,7 @@ function renderVolunteers(){
   grid.innerHTML=volunteers.map(v=>`
     <article class="vol reveal visible">
       <div class="vol-photo">${v.image?`<img src="${v.image}" alt="${escapeHtml(v.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:`<div class="silhouette" aria-hidden="true"></div>`}</div>
-      <div class="vol-body"><b>${escapeHtml(v.name)}${v.name==='Junali Das'?'<button type="button" class="nss-sound-dot" id="junaliSoundDot" aria-label="Open Junali Das sound settings" title="Sound settings">·</button>':''}</b><span>${escapeHtml(v.role||'NSS Volunteer')}</span></div>
+      <div class="vol-body"><b>${escapeHtml(v.name)}${v.name==='Junali Das'?'<button type="button" class="nss-sound-dot" id="junaliSoundDot" aria-label="Open Junali Das sound settings" title="Sound settings">·</button>':''}${v.name==='Anushka Heera'?'<button type="button" class="nss-sound-dot" id="anushkaSoundDot" aria-label="Open Anushka Heera sound settings" title="Sound settings">·</button>':''}</b><span>${escapeHtml(v.role||'NSS Volunteer')}</span></div>
     </article>`).join('');
 }
 renderVolunteers();
@@ -6063,6 +6063,27 @@ body.nss-gate-open{overflow:hidden}
  </section>
 </div>
 
+<div class="nss-sound-settings" id="anushkaSoundSettings" aria-hidden="true">
+ <section class="nss-sound-panel" role="dialog" aria-modal="true" aria-labelledby="anushkaSoundTitle">
+  <div id="anushkaSoundLock">
+   <h3 id="anushkaSoundTitle">🔒 Anushka Heera sound settings</h3>
+   <p>Enter the access code to open these private sound controls.</p>
+   <form class="nss-sound-lock" id="anushkaSoundUnlockForm">
+    <input id="anushkaSoundCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter code" aria-label="Anushka Heera sound settings access code">
+    <button class="nss-sound-action" type="submit">Unlock</button>
+   </form>
+   <div class="nss-lock-error" id="anushkaSoundLockError" aria-live="polite"></div>
+  </div>
+  <div id="anushkaSoundControls" hidden>
+   <h3>Anushka Heera sound controls</h3>
+   <p>Two songs. All are OFF by default.</p>
+   <div class="nss-sound-row"><strong>Alfaaz</strong><button class="nss-sound-toggle" type="button" data-anushka-track="alfaaz" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Mann Ki Lagan</strong><button class="nss-sound-toggle" type="button" data-anushka-track="mann" aria-pressed="false">OFF</button></div>
+  </div>
+  <button class="nss-sound-close" id="anushkaSoundClose" type="button">Close</button>
+ </section>
+</div>
+
 <script id="nss-hidden-sound-settings-controller">
 (function(){
  const files={
@@ -6072,7 +6093,9 @@ body.nss-gate-open{overflow:hidden}
   jogi:'/barsha%20sound/Jogi%20-%20Lyrical%20_%20Shaadi%20Mein%20Zaroor%20Aana%20_%20Rajkummar%20Rao_%20Kriti%20Kharbanda%20_%20Arko%20ft%20Aakanksha%20Sharma(MP3_160K).mp3',
   kaahe:'/junali%20song/Kaahe%20Mose%20(Lyrics)%20_%20Garvit%20Soni_%20Priyansh%20Srivastava(MP3_160K).mp3',
   sohnea:'/junali%20song/Sohnea%20-%20Miss%20Pooja%20Feat.%20Millind%20Gaba%20(Lyrics)%20_%20Lyrical%20Bam%20Hindi(MP3_160K).mp3',
-  vepaagla:'/junali%20song/Ve%20Paagla%20-%20Preetinder%20_%20Isha%20Malviya%20_%20Rajat%20Nagpal%20_%20Param%20_%20Anshul%20Garg(MP3_160K).mp3'
+  vepaagla:'/junali%20song/Ve%20Paagla%20-%20Preetinder%20_%20Isha%20Malviya%20_%20Rajat%20Nagpal%20_%20Param%20_%20Anshul%20Garg(MP3_160K).mp3',
+  alfaaz:'/Anushka%20song/Hamza%20Malik_%20Zain%20Zohaib%20-%20Alfaaz%20(Lyics)(MP3_160K).mp3',
+  mann:'/Anushka%20song/Mann%20Ki%20Lagan%20_%20Rahat%20Fateh%20Ali%20Khan%20_%20Paap%20_%20Shahi%20_%20Amjad%20Islam%20Amjad%20_%20Old%20Hindi%20Song(MP3_160K).mp3'
  };
  function setup(config){
   const root=document.getElementById(config.root),dot=document.getElementById(config.dot),lock=document.getElementById(config.lock),controls=document.getElementById(config.controls),code=document.getElementById(config.code),error=document.getElementById(config.error);
@@ -6093,6 +6116,7 @@ body.nss-gate-open{overflow:hidden}
  const rakesh=setup({root:'rakeshSoundSettings',dot:'rakeshSoundDot',lock:'rakeshSoundLockWrap',controls:'rakeshSoundControls',code:'rakeshSoundCode',error:'rakeshSoundLockError',close:'rakeshSoundClose',form:'rakeshSoundUnlockForm',selector:'[data-rakesh-track]',dataset:'rakeshTrack',accessCode:'34',tracks:['galliyan','dekha','jaan']});
  setup({root:'rahaSoundSettings',dot:'rahaSoundDot',lock:'rahaSoundLock',controls:'rahaSoundControls',code:'rahaSoundCode',error:'rahaSoundLockError',close:'rahaSoundClose',form:'rahaSoundUnlockForm',selector:'[data-raha-track]',dataset:'rahaTrack',accessCode:'052005',tracks:['galliyan','dekha','jaan','jogi']});
  setup({root:'junaliSoundSettings',dot:'junaliSoundDot',lock:'junaliSoundLock',controls:'junaliSoundControls',code:'junaliSoundCode',error:'junaliSoundLockError',close:'junaliSoundClose',form:'junaliSoundUnlockForm',selector:'[data-junali-track]',dataset:'junaliTrack',accessCode:'12345678910',tracks:['kaahe','sohnea','vepaagla']});
+ setup({root:'anushkaSoundSettings',dot:'anushkaSoundDot',lock:'anushkaSoundLock',controls:'anushkaSoundControls',code:'anushkaSoundCode',error:'anushkaSoundLockError',close:'anushkaSoundClose',form:'anushkaSoundUnlockForm',selector:'[data-anushka-track]',dataset:'anushkaTrack',accessCode:'909',tracks:['alfaaz','mann']});
  let clickSoundEnabled=false,ctx=null;
  function clickSound(){if(!clickSoundEnabled)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ctx)ctx=new C();if(ctx.state==='suspended')ctx.resume().catch(()=>{});const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(740,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(480,ctx.currentTime+.045);g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.008);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.065);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.07);}catch(e){}}
   document.addEventListener('click',e=>{if(!clickSoundEnabled)return;const target=e.target instanceof Element?e.target:null;if(target&&target.closest('button, a.btn, a[role="button"], .btn, [class~="button"], input[type="button"], input[type="submit"], input[type="reset"], [role="button"], [onclick], summary'))clickSound();},true);
