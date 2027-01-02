@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
 
-# The /pages/ directory contains content fragments loaded by the main portal.
-# Keep these resources crawlable so search engines can render the page correctly.
+# Keep the homepage and its CSS, JavaScript, image and other rendering resources crawlable.
+# The homepage contains the NSS Special Camp gallery with 27 photographs.
+# The gallery is part of the homepage, not a separate /3d-animation/ URL.
 
 Sitemap: https://rahacollegenss.in/sitemap.xml
