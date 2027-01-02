@@ -6136,5 +6136,28 @@ body.nss-gate-open{overflow:hidden}
 })();
 </script>
 
+
+<style id="nss-before-after-blank-image-final-fix">
+#before-after .compare{min-width:0!important}
+#before-after .before-after{display:block!important;position:relative!important;width:100%!important;min-height:240px!important;aspect-ratio:16/10!important;background:#dce6f7!important;opacity:1!important;visibility:visible!important}
+#before-after .before-after img#beforeImg,#before-after .before-after img#afterImg{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;opacity:1!important;visibility:visible!important}
+</style>
+<script id="nss-before-after-blank-image-fallback">
+(function(){
+ function init(){
+  [['beforeImg','/before.webp'],['afterImg','/after.webp']].forEach(function(pair){
+   var img=document.getElementById(pair[0]);if(!img)return;
+   img.loading='eager';img.fetchPriority='high';
+   img.addEventListener('error',function(){
+    if(img.dataset.nssFallbackUsed)return;
+    img.dataset.nssFallbackUsed='1';
+    img.src=pair[1]+'?image-fix=3';
+   });
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body>
 </html>
