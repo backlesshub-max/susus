@@ -6036,7 +6036,7 @@ body.nss-gate-open{overflow:hidden}
    const C=window.AudioContext||window.webkitAudioContext;
    if(!C)return;
    if(!ctx)ctx=new C();
-   if(ctx.state==='suspended')ctx.resume();
+   if(ctx.state==='suspended')ctx.resume().catch(()=>{});
    const osc=ctx.createOscillator(),gain=ctx.createGain();
    osc.type='sine';osc.frequency.setValueAtTime(740,ctx.currentTime);
    osc.frequency.exponentialRampToValueAtTime(480,ctx.currentTime+.045);
@@ -6048,21 +6048,34 @@ body.nss-gate-open{overflow:hidden}
  }
  function stopAll(){Object.values(audios).forEach(a=>{a.pause();a.currentTime=0;});active=null;sync();}
  function sync(){root.querySelectorAll('[data-track]').forEach(b=>{const on=b.dataset.track===active;b.setAttribute('aria-pressed',String(on));b.textContent=on?'ON':'OFF';});}
- function open(){clickSound();root.classList.add('is-open');root.setAttribute('aria-hidden','false');lock.hidden=false;controls.hidden=true;code.value='';error.textContent='';setTimeout(()=>code.focus(),40);}
- function close(){clickSound();root.classList.remove('is-open');root.setAttribute('aria-hidden','true');}
+ function open(){root.classList.add('is-open');root.setAttribute('aria-hidden','false');lock.hidden=false;controls.hidden=true;code.value='';error.textContent='';setTimeout(()=>code.focus(),40);}
+ function close(){root.classList.remove('is-open');root.setAttribute('aria-hidden','true');}
+ // Capture clicks centrally so dynamically-created buttons and buttons across every page/section are covered.
+ document.addEventListener('click',e=>{
+  if(!clickSoundEnabled)return;
+  const target=e.target instanceof Element?e.target:null;
+  if(target&&target.closest('button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"]'))clickSound();
+ },true);
  dot.addEventListener('click',open);
  document.getElementById('nssSoundClose').addEventListener('click',close);
  const clickToggle=document.getElementById('nssClickSoundToggle');
- clickToggle.addEventListener('click',()=>{clickSoundEnabled=!clickSoundEnabled;clickToggle.setAttribute('aria-pressed',String(clickSoundEnabled));clickToggle.textContent=clickSoundEnabled?'ON':'OFF';});
+ clickToggle.addEventListener('click',()=>{
+  clickSoundEnabled=!clickSoundEnabled;
+  clickToggle.setAttribute('aria-pressed',String(clickSoundEnabled));
+  clickToggle.textContent=clickSoundEnabled?'ON':'OFF';
+  if(clickSoundEnabled){
+   try{const C=window.AudioContext||window.webkitAudioContext;if(C){if(!ctx)ctx=new C();if(ctx.state==='suspended')ctx.resume().catch(()=>{});}}catch(e){}
+  }
+ });
  root.addEventListener('click',e=>{if(e.target===root)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open'))close();});
  document.getElementById('nssSoundUnlockForm').addEventListener('submit',e=>{
-  e.preventDefault();clickSound();
+  e.preventDefault();
   if(code.value.trim()==='34'){lock.hidden=true;controls.hidden=false;sync();}
   else{error.textContent='Incorrect code. Please try again.';code.select();}
  });
  root.querySelectorAll('[data-track]').forEach(button=>button.addEventListener('click',async()=>{
-  clickSound();const key=button.dataset.track;
+  const key=button.dataset.track;
   if(active===key){stopAll();return;}
   Object.values(audios).forEach(a=>{a.pause();a.currentTime=0;});
   active=key;sync();
