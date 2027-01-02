@@ -6105,20 +6105,22 @@ body.nss-gate-open{overflow:hidden}
   swear:'/Rakesh%20Dewri/Swear%20On%20You(MP3_160K).mp3',
   insecurities:'/Rakesh%20Dewri/Insecurities(MP3_160K).mp3'
  };
+ let activeSoundPanel=null;
  function setup(config){
   const root=document.getElementById(config.root),dot=document.getElementById(config.dot),lock=document.getElementById(config.lock),controls=document.getElementById(config.controls),code=document.getElementById(config.code),error=document.getElementById(config.error);
   if(!root||!dot)return null;
   const audios={};config.tracks.forEach(key=>{audios[key]=new Audio(files[key]);audios[key].loop=true;audios[key].preload='none';audios[key].volume=.45;});
   let active=null;
   function sync(){root.querySelectorAll(config.selector).forEach(b=>{const on=b.dataset[config.dataset]===active;b.setAttribute('aria-pressed',String(on));b.textContent=on?'ON':'OFF';});}
-  function stopAll(){Object.values(audios).forEach(a=>{a.pause();a.currentTime=0;});active=null;sync();}
+  function stopAll(){Object.values(audios).forEach(a=>{a.pause();a.currentTime=0;});active=null;sync();if(activeSoundPanel===player)activeSoundPanel=null;}
+  const player={stopAll};
   function open(){root.classList.add('is-open');root.setAttribute('aria-hidden','false');lock.hidden=false;controls.hidden=true;code.value='';error.textContent='';setTimeout(()=>code.focus(),40);}
   function close(){root.classList.remove('is-open');root.setAttribute('aria-hidden','true');}
   dot.addEventListener('click',open);
   document.getElementById(config.close).addEventListener('click',close);
   root.addEventListener('click',e=>{if(e.target===root)close();});
   document.getElementById(config.form).addEventListener('submit',e=>{e.preventDefault();if(code.value.trim()===config.accessCode){lock.hidden=true;controls.hidden=false;sync();}else{error.textContent='Incorrect code. Please try again.';code.select();}});
-  root.querySelectorAll(config.selector).forEach(button=>button.addEventListener('click',async()=>{const key=button.dataset[config.dataset];if(active===key){stopAll();return;}Object.values(audios).forEach(a=>{a.pause();a.currentTime=0;});active=key;sync();try{await audios[key].play();}catch(e){active=null;sync();error.textContent='Audio could not start. Please tap the track again.';}}));
+  root.querySelectorAll(config.selector).forEach(button=>button.addEventListener('click',async()=>{const key=button.dataset[config.dataset];if(active===key){stopAll();return;}if(activeSoundPanel&&activeSoundPanel!==player)activeSoundPanel.stopAll();stopAll();active=key;activeSoundPanel=player;sync();try{await audios[key].play();}catch(e){if(activeSoundPanel===player)activeSoundPanel=null;active=null;sync();error.textContent='Audio could not start. Please tap the track again.';}}));
   return {root,close};
  }
  const rakesh=setup({root:'rakeshSoundSettings',dot:'rakeshSoundDot',lock:'rakeshSoundLockWrap',controls:'rakeshSoundControls',code:'rakeshSoundCode',error:'rakeshSoundLockError',close:'rakeshSoundClose',form:'rakeshSoundUnlockForm',selector:'[data-rakesh-track]',dataset:'rakeshTrack',accessCode:'34',tracks:['merenaam','qismat','theme96','swear','insecurities']});
