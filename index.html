@@ -2359,7 +2359,7 @@ button:focus-visible,a:focus-visible,.camp-photo-choice:focus-visible {
   <div class="nav-inner">
     <a class="brand" href="#" data-home>
       <div class="logo" aria-label="NSS circular logo"></div>
-      <div><strong>RAHA COLLEGE NSS</strong><span>National Service Scheme</span></div>
+      <div><strong>RAHA COLLEGE NSS<button type="button" class="nss-sound-dot" id="rahaSoundDot" aria-label="Open Raha College NSS sound settings" title="Sound settings">·</button></strong><span>National Service Scheme</span></div>
     </a>
     <nav class="navlinks" id="primary-navigation" aria-label="Primary navigation">
       <a href="#home" data-home>Home</a>
@@ -3112,7 +3112,7 @@ cam.position.copy(AE.p);requestAnimationFrame(fr);
       <h3>Student Leaders of NSS</h3>
       <p>Student leadership helps coordinate volunteers, communicate activity information and support the day-to-day participation of the NSS unit.</p>
       <div class="student-leader-grid">
-        <div class="leader-chip"><strong>Rakesh Dewri<button type="button" class="nss-sound-dot" id="nssSoundDot" aria-label="Open sound settings" title="Sound settings">·</button></strong><span>Student NSS Leader</span></div>
+        <div class="leader-chip"><strong>Rakesh Dewri<button type="button" class="nss-sound-dot" id="rakeshSoundDot" aria-label="Open Rakesh Dewri sound settings" title="Sound settings">·</button></strong><span>Student NSS Leader</span></div>
         <div class="leader-chip"><strong>Reinhardson Sangma</strong><span>Handles Online Work</span></div>
       </div>
     </div>
@@ -5977,113 +5977,102 @@ body.nss-gate-open{overflow:hidden}
 <style id="nss-hidden-sound-settings-css">
 .nss-sound-dot{appearance:none;border:0;background:rgba(16,39,107,.10);color:transparent;font:inherit;font-size:0;line-height:1;width:6px;height:6px;min-width:6px;padding:0;margin:0 0 0 4px;border-radius:50%;cursor:pointer;opacity:.18;vertical-align:middle;transition:opacity .2s,box-shadow .2s}
 .nss-sound-dot:hover,.nss-sound-dot:focus-visible{opacity:.85;box-shadow:0 0 0 4px rgba(16,39,107,.08);outline:none}
-#nssSoundSettings{position:fixed;inset:0;z-index:2147482500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,12,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#nssSoundSettings.is-open{display:flex}
-#nssSoundSettings .nss-sound-panel{width:min(420px,100%);padding:25px;border-radius:25px;background:#fff;color:#102044;box-shadow:0 24px 80px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.6)}
-#nssSoundSettings h3{font:800 23px Manrope,system-ui,sans-serif;margin:0 0 7px;color:#10276b}
-#nssSoundSettings p{margin:0 0 18px;color:#64718a;font-size:13px;line-height:1.55}
-#nssSoundSettings .nss-sound-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #e8edf5}
-#nssSoundSettings .nss-sound-row strong{font-size:14px}
-#nssSoundSettings .nss-sound-toggle,#nssSoundSettings .nss-sound-action{border:0;border-radius:999px;padding:10px 15px;background:#10276b;color:#fff;font-weight:800;cursor:pointer;min-width:76px}
-#nssSoundSettings .nss-sound-toggle[aria-pressed="true"]{background:#17834b}
-#nssSoundSettings .nss-sound-close{display:block;margin:18px 0 0 auto;border:1px solid #dbe3ef;border-radius:999px;background:#f5f7fb;color:#10276b;padding:10px 17px;font-weight:800;cursor:pointer}
-#nssSoundSettings .nss-sound-lock{display:flex;gap:9px;align-items:center}
-#nssSoundSettings input{min-width:0;flex:1;border:1px solid #ccd6e6;border-radius:12px;padding:12px;font:700 16px system-ui;color:#102044}
-#nssSoundSettings .nss-lock-error{min-height:18px;margin:8px 0 0;color:#c62835;font-size:12px}
+.nss-sound-settings{position:fixed;inset:0;z-index:2147482500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,12,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nss-sound-settings.is-open{display:flex}
+.nss-sound-settings .nss-sound-panel{width:min(420px,100%);padding:25px;border-radius:25px;background:#fff;color:#102044;box-shadow:0 24px 80px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.6)}
+.nss-sound-settings h3{font:800 23px Manrope,system-ui,sans-serif;margin:0 0 7px;color:#10276b}
+.nss-sound-settings p{margin:0 0 18px;color:#64718a;font-size:13px;line-height:1.55}
+.nss-sound-settings .nss-sound-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #e8edf5}
+.nss-sound-settings .nss-sound-row strong{font-size:14px}
+.nss-sound-settings .nss-sound-toggle,.nss-sound-settings .nss-sound-action{border:0;border-radius:999px;padding:10px 15px;background:#10276b;color:#fff;font-weight:800;cursor:pointer;min-width:76px}
+.nss-sound-settings .nss-sound-toggle[aria-pressed="true"]{background:#17834b}
+.nss-sound-settings .nss-sound-close{display:block;margin:18px 0 0 auto;border:1px solid #dbe3ef;border-radius:999px;background:#f5f7fb;color:#10276b;padding:10px 17px;font-weight:800;cursor:pointer}
+.nss-sound-settings .nss-sound-lock{display:flex;gap:9px;align-items:center}
+.nss-sound-settings input{min-width:0;flex:1;border:1px solid #ccd6e6;border-radius:12px;padding:12px;font:700 16px system-ui;color:#102044}
+.nss-sound-settings .nss-lock-error{min-height:18px;margin:8px 0 0;color:#c62835;font-size:12px}
 @media(prefers-reduced-motion:reduce){.nss-sound-dot{transition:none}}
 </style>
-<div id="nssSoundSettings" aria-hidden="true">
- <section class="nss-sound-panel" role="dialog" aria-modal="true" aria-labelledby="nssSoundTitle">
-  <div id="nssSoundLock">
-   <h3 id="nssSoundTitle">🔒 Sound settings</h3>
-   <p>Enter the access code to open the private sound controls.</p>
-   <form class="nss-sound-lock" id="nssSoundUnlockForm">
-    <input id="nssSoundCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter code" aria-label="Sound settings access code">
-    <button class="nss-sound-action" type="submit">Unlock</button>
-   </form>
-   <div class="nss-lock-error" id="nssSoundLockError" aria-live="polite"></div>
+
+<div class="nss-sound-settings" id="rakeshSoundSettings" aria-hidden="true">
+ <section class="nss-sound-panel" role="dialog" aria-modal="true" aria-labelledby="rakeshSoundTitle">
+  <div class="nss-sound-lock" id="rakeshSoundLockWrap">
+   <div style="width:100%">
+    <h3 id="rakeshSoundTitle">🔒 Rakesh Dewri sound settings</h3>
+    <p>Enter the access code to open these private sound controls.</p>
+    <form class="nss-sound-lock" id="rakeshSoundUnlockForm">
+     <input id="rakeshSoundCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter code" aria-label="Rakesh sound settings access code">
+     <button class="nss-sound-action" type="submit">Unlock</button>
+    </form>
+    <div class="nss-lock-error" id="rakeshSoundLockError" aria-live="polite"></div>
+   </div>
   </div>
-  <div id="nssSoundControls" hidden>
-   <h3>Sound controls</h3>
-   <p>Choose a track. All four songs are OFF by default, and only one can play at a time.</p>
-   <div class="nss-sound-row"><strong>Galliyan</strong><button class="nss-sound-toggle" type="button" data-track="galliyan" aria-pressed="false">OFF</button></div>
-   <div class="nss-sound-row"><strong>Dekha Hazaro Dafaa</strong><button class="nss-sound-toggle" type="button" data-track="dekha" aria-pressed="false">OFF</button></div>
-   <div class="nss-sound-row"><strong>Jaan Ban Gaye</strong><button class="nss-sound-toggle" type="button" data-track="jaan" aria-pressed="false">OFF</button></div>
-   <div class="nss-sound-row"><strong>Jogi</strong><button class="nss-sound-toggle" type="button" data-track="jogi" aria-pressed="false">OFF</button></div>
-   <div class="nss-sound-row"><strong>Button click sound effect</strong><button class="nss-sound-toggle" id="nssClickSoundToggle" type="button" aria-pressed="false">OFF</button></div>
+  <div id="rakeshSoundControls" hidden>
+   <h3>Rakesh Dewri sound controls</h3>
+   <p>Three songs and the button-click effect. All are OFF by default.</p>
+   <div class="nss-sound-row"><strong>Galliyan</strong><button class="nss-sound-toggle" type="button" data-rakesh-track="galliyan" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Dekha Hazaro Dafaa</strong><button class="nss-sound-toggle" type="button" data-rakesh-track="dekha" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Jaan Ban Gaye</strong><button class="nss-sound-toggle" type="button" data-rakesh-track="jaan" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Button click sound effect</strong><button class="nss-sound-toggle" id="rakeshClickSoundToggle" type="button" aria-pressed="false">OFF</button></div>
   </div>
-  <button class="nss-sound-close" id="nssSoundClose" type="button">Close</button>
+  <button class="nss-sound-close" id="rakeshSoundClose" type="button">Close</button>
  </section>
 </div>
+
+<div class="nss-sound-settings" id="rahaSoundSettings" aria-hidden="true">
+ <section class="nss-sound-panel" role="dialog" aria-modal="true" aria-labelledby="rahaSoundTitle">
+  <div id="rahaSoundLock">
+   <h3 id="rahaSoundTitle">🔒 Raha College NSS sound settings</h3>
+   <p>Enter the access code to open these private sound controls.</p>
+   <form class="nss-sound-lock" id="rahaSoundUnlockForm">
+    <input id="rahaSoundCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter code" aria-label="Raha College NSS sound settings access code">
+    <button class="nss-sound-action" type="submit">Unlock</button>
+   </form>
+   <div class="nss-lock-error" id="rahaSoundLockError" aria-live="polite"></div>
+  </div>
+  <div id="rahaSoundControls" hidden>
+   <h3>Raha College NSS sound controls</h3>
+   <p>Four songs. All are OFF by default.</p>
+   <div class="nss-sound-row"><strong>Galliyan</strong><button class="nss-sound-toggle" type="button" data-raha-track="galliyan" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Dekha Hazaro Dafaa</strong><button class="nss-sound-toggle" type="button" data-raha-track="dekha" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Jaan Ban Gaye</strong><button class="nss-sound-toggle" type="button" data-raha-track="jaan" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Jogi</strong><button class="nss-sound-toggle" type="button" data-raha-track="jogi" aria-pressed="false">OFF</button></div>
+  </div>
+  <button class="nss-sound-close" id="rahaSoundClose" type="button">Close</button>
+ </section>
+</div>
+
 <script id="nss-hidden-sound-settings-controller">
 (function(){
- const root=document.getElementById('nssSoundSettings');
- const dot=document.getElementById('nssSoundDot');
- if(!root||!dot)return;
- const lock=document.getElementById('nssSoundLock');
- const controls=document.getElementById('nssSoundControls');
- const code=document.getElementById('nssSoundCode');
- const error=document.getElementById('nssSoundLockError');
- const audios={
-  galliyan:new Audio('/barsha%20sound/Ankit%20Tiwari%20-%20Galliyan%20(Lyrics)%20_%20Ek%20Villain%20_%20(Shraddha%20Kapoor_%20Sidharth%20Malhotra)(MP3_160K).mp3'),
-  dekha:new Audio('/barsha%20sound/DEKHA%20HAZARO%20DAFAA%20(Lyrics)%20ARIJIT%20SINGH%20_%20Aankhein%20hamein%20raas%20aa%20gayi%20Ab%20hum%20yahaan%20se%20jaaye%20kahan(MP3_160K).mp3'),
-  jaan:new Audio('/barsha%20sound/Jaan%20Ban%20Gaye%20-%20Lyrical%20_%20Khuda%20Haafiz%20_%20Vidyut%20J%20_%20Shivaleeka%20O%20_%20Mithoon%20Ft.%20Vishal%20M_%20Asees%20Kaur(MP3_160K).mp3'),
-  jogi:new Audio('/barsha%20sound/Jogi%20-%20Lyrical%20_%20Shaadi%20Mein%20Zaroor%20Aana%20_%20Rajkummar%20Rao_%20Kriti%20Kharbanda%20_%20Arko%20ft%20Aakanksha%20Sharma(MP3_160K).mp3')
+ const files={
+  galliyan:'/barsha%20sound/Ankit%20Tiwari%20-%20Galliyan%20(Lyrics)%20_%20Ek%20Villain%20_%20(Shraddha%20Kapoor_%20Sidharth%20Malhotra)(MP3_160K).mp3',
+  dekha:'/barsha%20sound/DEKHA%20HAZARO%20DAFAA%20(Lyrics)%20ARIJIT%20SINGH%20_%20Aankhein%20hamein%20raas%20aa%20gayi%20Ab%20hum%20yahaan%20se%20jaaye%20kahan(MP3_160K).mp3',
+  jaan:'/barsha%20sound/Jaan%20Ban%20Gaye%20-%20Lyrical%20_%20Khuda%20Haafiz%20_%20Vidyut%20J%20_%20Shivaleeka%20O%20_%20Mithoon%20Ft.%20Vishal%20M_%20Asees%20Kaur(MP3_160K).mp3',
+  jogi:'/barsha%20sound/Jogi%20-%20Lyrical%20_%20Shaadi%20Mein%20Zaroor%20Aana%20_%20Rajkummar%20Rao_%20Kriti%20Kharbanda%20_%20Arko%20ft%20Aakanksha%20Sharma(MP3_160K).mp3'
  };
- Object.values(audios).forEach(a=>{a.loop=true;a.preload='none';a.volume=.45;});
- let active=null,ctx=null,clickSoundEnabled=false;
- function clickSound(){
-  if(!clickSoundEnabled)return;
-  try{
-   const C=window.AudioContext||window.webkitAudioContext;
-   if(!C)return;
-   if(!ctx)ctx=new C();
-   if(ctx.state==='suspended')ctx.resume().catch(()=>{});
-   const osc=ctx.createOscillator(),gain=ctx.createGain();
-   osc.type='sine';osc.frequency.setValueAtTime(740,ctx.currentTime);
-   osc.frequency.exponentialRampToValueAtTime(480,ctx.currentTime+.045);
-   gain.gain.setValueAtTime(.0001,ctx.currentTime);
-   gain.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.008);
-   gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.065);
-   osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.07);
-  }catch(e){}
+ function setup(config){
+  const root=document.getElementById(config.root),dot=document.getElementById(config.dot),lock=document.getElementById(config.lock),controls=document.getElementById(config.controls),code=document.getElementById(config.code),error=document.getElementById(config.error);
+  if(!root||!dot)return null;
+  const audios={};config.tracks.forEach(key=>{audios[key]=new Audio(files[key]);audios[key].loop=true;audios[key].preload='none';audios[key].volume=.45;});
+  let active=null;
+  function sync(){root.querySelectorAll(config.selector).forEach(b=>{const on=b.dataset[config.dataset]===active;b.setAttribute('aria-pressed',String(on));b.textContent=on?'ON':'OFF';});}
+  function stopAll(){Object.values(audios).forEach(a=>{a.pause();a.currentTime=0;});active=null;sync();}
+  function open(){root.classList.add('is-open');root.setAttribute('aria-hidden','false');lock.hidden=false;controls.hidden=true;code.value='';error.textContent='';setTimeout(()=>code.focus(),40);}
+  function close(){root.classList.remove('is-open');root.setAttribute('aria-hidden','true');}
+  dot.addEventListener('click',open);
+  document.getElementById(config.close).addEventListener('click',close);
+  root.addEventListener('click',e=>{if(e.target===root)close();});
+  document.getElementById(config.form).addEventListener('submit',e=>{e.preventDefault();if(code.value.trim()==='052005'){lock.hidden=true;controls.hidden=false;sync();}else{error.textContent='Incorrect code. Please try again.';code.select();}});
+  root.querySelectorAll(config.selector).forEach(button=>button.addEventListener('click',async()=>{const key=button.dataset[config.dataset];if(active===key){stopAll();return;}Object.values(audios).forEach(a=>{a.pause();a.currentTime=0;});active=key;sync();try{await audios[key].play();}catch(e){active=null;sync();error.textContent='Audio could not start. Please tap the track again.';}}));
+  return {root,close};
  }
- function stopAll(){Object.values(audios).forEach(a=>{a.pause();a.currentTime=0;});active=null;sync();}
- function sync(){root.querySelectorAll('[data-track]').forEach(b=>{const on=b.dataset.track===active;b.setAttribute('aria-pressed',String(on));b.textContent=on?'ON':'OFF';});}
- function open(){root.classList.add('is-open');root.setAttribute('aria-hidden','false');lock.hidden=false;controls.hidden=true;code.value='';error.textContent='';setTimeout(()=>code.focus(),40);}
- function close(){root.classList.remove('is-open');root.setAttribute('aria-hidden','true');}
- // Capture clicks centrally so dynamically-created buttons and buttons across every page/section are covered.
- document.addEventListener('click',e=>{
-  if(!clickSoundEnabled)return;
-  const target=e.target instanceof Element?e.target:null;
-  if(target&&target.closest('button, a.btn, a[role="button"], .btn, [class~="button"], input[type="button"], input[type="submit"], input[type="reset"], [role="button"], [onclick], summary'))clickSound();
- },true);
- dot.addEventListener('click',open);
- document.getElementById('nssSoundClose').addEventListener('click',close);
- const clickToggle=document.getElementById('nssClickSoundToggle');
- clickToggle.addEventListener('click',()=>{
-  clickSoundEnabled=!clickSoundEnabled;
-  clickToggle.setAttribute('aria-pressed',String(clickSoundEnabled));
-  clickToggle.textContent=clickSoundEnabled?'ON':'OFF';
-  if(clickSoundEnabled){
-   try{const C=window.AudioContext||window.webkitAudioContext;if(C){if(!ctx)ctx=new C();if(ctx.state==='suspended')ctx.resume().catch(()=>{});}}catch(e){}
-  }
- });
- root.addEventListener('click',e=>{if(e.target===root)close();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open'))close();});
- document.getElementById('nssSoundUnlockForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(code.value.trim()==='052005'){lock.hidden=true;controls.hidden=false;sync();}
-  else{error.textContent='Incorrect code. Please try again.';code.select();}
- });
- root.querySelectorAll('[data-track]').forEach(button=>button.addEventListener('click',async()=>{
-  const key=button.dataset.track;
-  if(active===key){stopAll();return;}
-  Object.values(audios).forEach(a=>{a.pause();a.currentTime=0;});
-  active=key;sync();
-  try{await audios[key].play();}
-  catch(e){active=null;sync();error.textContent='Audio could not start. Please tap the track again.';}
- }));
+ const rakesh=setup({root:'rakeshSoundSettings',dot:'rakeshSoundDot',lock:'rakeshSoundLockWrap',controls:'rakeshSoundControls',code:'rakeshSoundCode',error:'rakeshSoundLockError',close:'rakeshSoundClose',form:'rakeshSoundUnlockForm',selector:'[data-rakesh-track]',dataset:'rakeshTrack',tracks:['galliyan','dekha','jaan']});
+ setup({root:'rahaSoundSettings',dot:'rahaSoundDot',lock:'rahaSoundLock',controls:'rahaSoundControls',code:'rahaSoundCode',error:'rahaSoundLockError',close:'rahaSoundClose',form:'rahaSoundUnlockForm',selector:'[data-raha-track]',dataset:'rahaTrack',tracks:['galliyan','dekha','jaan','jogi']});
+ let clickSoundEnabled=false,ctx=null;
+ function clickSound(){if(!clickSoundEnabled)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ctx)ctx=new C();if(ctx.state==='suspended')ctx.resume().catch(()=>{});const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(740,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(480,ctx.currentTime+.045);g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.008);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.065);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.07);}catch(e){}}
+  document.addEventListener('click',e=>{if(!clickSoundEnabled)return;const target=e.target instanceof Element?e.target:null;if(target&&target.closest('button, a.btn, a[role="button"], .btn, [class~="button"], input[type="button"], input[type="submit"], input[type="reset"], [role="button"], [onclick], summary'))clickSound();},true);
+ const toggle=document.getElementById('rakeshClickSoundToggle');
+ toggle.addEventListener('click',()=>{clickSoundEnabled=!clickSoundEnabled;toggle.setAttribute('aria-pressed',String(clickSoundEnabled));toggle.textContent=clickSoundEnabled?'ON':'OFF';if(clickSoundEnabled){try{const C=window.AudioContext||window.webkitAudioContext;if(C){if(!ctx)ctx=new C();if(ctx.state==='suspended')ctx.resume().catch(()=>{});}}catch(e){}}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.nss-sound-settings.is-open').forEach(el=>{el.classList.remove('is-open');el.setAttribute('aria-hidden','true');});}});
 })();
 </script>
 
