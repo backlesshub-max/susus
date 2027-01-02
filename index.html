@@ -5975,9 +5975,9 @@ body.nss-gate-open{overflow:hidden}
 <script src="/assets/js/image-cache.js"></script>
 
 <style id="nss-hidden-sound-settings-css">
-.nss-sound-dot{appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:transparent;font:inherit;font-size:0;line-height:1;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;margin:0 0 0 2px;border-radius:50%;cursor:pointer;opacity:.8;vertical-align:middle;touch-action:manipulation;transition:opacity .2s,box-shadow .2s}
-.nss-sound-dot::after{content:'';display:block;width:8px;height:8px;border-radius:50%;background:#10276b;box-shadow:0 0 0 4px rgba(16,39,107,.10)}
-.nss-sound-dot:hover,.nss-sound-dot:focus-visible{opacity:1;box-shadow:0 0 0 4px rgba(16,39,107,.12);outline:none}
+.nss-sound-dot{appearance:none;display:inline-block;border:0;background:transparent;color:currentColor;font:inherit;font-size:0;line-height:1;width:3px;height:3px;min-width:3px;min-height:3px;padding:0;margin:0 0 1px 2px;border-radius:50%;cursor:pointer;opacity:.38;vertical-align:middle;touch-action:manipulation;transition:opacity .2s}
+.nss-sound-dot::after{content:'';display:block;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.65}
+.nss-sound-dot:hover,.nss-sound-dot:focus-visible{opacity:.75;outline:none}
 .nss-sound-settings{position:fixed;inset:0;z-index:2147482500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,12,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .nss-sound-settings.is-open{display:flex}
 .nss-sound-settings .nss-sound-panel{width:min(420px,100%);padding:25px;border-radius:25px;background:#fff;color:#102044;box-shadow:0 24px 80px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.6)}
