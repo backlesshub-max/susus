@@ -6009,6 +6009,7 @@ body.nss-gate-open{overflow:hidden}
    <div class="nss-sound-row"><strong>Insecurities</strong><button class="nss-sound-toggle" type="button" data-track="insecurities" aria-pressed="false">OFF</button></div>
    <div class="nss-sound-row"><strong>96 Background Score</strong><button class="nss-sound-toggle" type="button" data-track="score96" aria-pressed="false">OFF</button></div>
    <div class="nss-sound-row"><strong>Swear On You</strong><button class="nss-sound-toggle" type="button" data-track="swear" aria-pressed="false">OFF</button></div>
+   <div class="nss-sound-row"><strong>Button click sound effect</strong><button class="nss-sound-toggle" id="nssClickSoundToggle" type="button" aria-pressed="false">OFF</button></div>
   </div>
   <button class="nss-sound-close" id="nssSoundClose" type="button">Close</button>
  </section>
@@ -6028,8 +6029,9 @@ body.nss-gate-open{overflow:hidden}
   swear:new Audio('/Swear%20On%20You(MP3_160K).mp3')
  };
  Object.values(audios).forEach(a=>{a.loop=true;a.preload='none';a.volume=.45;});
- let active=null,ctx=null;
+ let active=null,ctx=null,clickSoundEnabled=false;
  function clickSound(){
+  if(!clickSoundEnabled)return;
   try{
    const C=window.AudioContext||window.webkitAudioContext;
    if(!C)return;
@@ -6050,6 +6052,8 @@ body.nss-gate-open{overflow:hidden}
  function close(){clickSound();root.classList.remove('is-open');root.setAttribute('aria-hidden','true');}
  dot.addEventListener('click',open);
  document.getElementById('nssSoundClose').addEventListener('click',close);
+ const clickToggle=document.getElementById('nssClickSoundToggle');
+ clickToggle.addEventListener('click',()=>{clickSoundEnabled=!clickSoundEnabled;clickToggle.setAttribute('aria-pressed',String(clickSoundEnabled));clickToggle.textContent=clickSoundEnabled?'ON':'OFF';});
  root.addEventListener('click',e=>{if(e.target===root)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open'))close();});
  document.getElementById('nssSoundUnlockForm').addEventListener('submit',e=>{
